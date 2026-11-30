@@ -9,9 +9,9 @@ When a `sudo -n` command fails because sudo needs a password, give the user two 
 1. Run the exact command in their own terminal and paste the output back.
 2. Turn on passwordless sudo, then tell Claude to carry on.
 
-Don't offer it when `user.md` has `Passwordless sudo offer: off`, or when the user already turned it down in this conversation. Then hand over the command alone.
+Don't offer it when `user.md` has `Passwordless sudo offer: off`, or when the user already turned it down in this conversation. Picking choice 1 counts as turning it down. Then hand over each command alone for the rest of the conversation.
 
-Before offering, run `sudo -V | head -1` on the server. The grant needs classic sudo 1.8.20 or later. sudo-rs (Ubuntu's default from 25.10) and older sudo don't support deadlines, so there, don't offer it; say why in one line and hand over the command alone.
+Before offering, run `sudo -V | head -1` on the server. The grant needs classic sudo 1.8.20 or later, a POSIX login shell for the user (bash, dash or zsh, not fish) and GNU or busybox `date`, which rules out FreeBSD-based systems. sudo-rs (Ubuntu's default from 25.10) and older sudo don't support deadlines, so there, or when the other needs aren't met, don't offer it. Say why in one line and hand over the command alone.
 
 If they pick the grant, ask how long: 15 minutes, 1 hour or 1 day. Recommend 1 hour. There is no permanent grant. Before printing the command, say plainly: for that long, **any** process running as their user on the server can run any command as root without a password, reboots included.
 
@@ -48,6 +48,8 @@ To turn it off early, the user runs:
 ```
 ssh -t <alias> 'sudo rm -f /etc/sudoers.d/99-hsops-nopasswd'
 ```
+
+With `access: local`, that's `sudo rm -f /etc/sudoers.d/99-hsops-nopasswd`.
 
 ## Turning the offer off
 
