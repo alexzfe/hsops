@@ -54,6 +54,7 @@ Skip whatever the OS installer already did.
 3. Add a `Host <alias>` block to the workstation's `~/.ssh/config`.
 4. Confirm `ssh <alias> true` succeeds without a password.
 5. Offer hardening (`PasswordAuthentication no`, `PermitRootLogin no`) in a drop-in under `/etc/ssh/sshd_config.d/`. Validate with `sudo sshd -t` and follow fixed rule 3.
+6. Mention in one line that checks needing root can run without a password through a timed grant, offered the first time a command needs it (`../../shared/sudo-grant.md`). Don't turn it on here.
 
 **Done when:** `ssh <alias> true` passes without a password, and the profile's Access section is filled.
 

@@ -69,6 +69,18 @@ The **evidence hook** keeps guesses out of `~/.config/hsops/`. The first write t
 
 In Codex, hooks can't ask yet, so the guard stops every match once instead of prompting you. Codex also asks you to trust the plugin's hooks once, in `/hooks`.
 
+## Passwordless sudo
+
+Some checks need root, such as per-process disk I/O or SMART data. When a command needs your sudo password, hsops hands it to you to run, and offers a timed passwordless sudo grant instead, modeled on Omarchy's toggle. You pick 15 minutes, 1 hour, 1 day or permanently, and paste one command into your own terminal. Your password never passes through Claude.
+
+The command writes `/etc/sudoers.d/99-hsops-nopasswd`, checked with `visudo` first. Sudo stops honoring it at the deadline by itself. While it's on, **any** process running as your user on the server can run any command as root without a password. The guard hook still checks disruptive commands. To turn it off early:
+
+```
+ssh -t <alias> 'sudo rm -f /etc/sudoers.d/99-hsops-nopasswd'
+```
+
+If you turn the offer down, it isn't made again in that conversation. To stop it for good, add `- Passwordless sudo offer: off` to `~/.config/hsops/user.md`, or ask Claude to. Remove the line to bring it back. The full details are in `shared/sudo-grant.md`.
+
 ## Your data
 
 Everything hsops learns about you and your servers stays on your machine in `~/.config/hsops/`:
