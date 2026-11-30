@@ -1,6 +1,6 @@
 # Passwordless sudo grant
 
-A grant that lets root commands run with `sudo -n`, so a task doesn't stall on a password. The user turns it on in their own terminal; their password never passes through Claude.
+A timed grant that lets root commands run with `sudo -n`, so a task doesn't stall on a password. The user turns it on in their own terminal; their password never passes through Claude.
 
 ## When to offer it
 
@@ -11,24 +11,18 @@ When a `sudo -n` command fails because sudo needs a password, give the user two 
 
 Don't offer it when `user.md` has `Passwordless sudo offer: off`, or when the user already turned it down in this conversation. Then hand over the command alone.
 
-Before offering, run `sudo -V | head -1` on the server. Classic sudo 1.8.20 or later supports every length. sudo-rs (Ubuntu's default from 25.10) and older sudo don't support deadlines, so offer only the permanent grant and say why.
+Before offering, run `sudo -V | head -1` on the server. The grant needs classic sudo 1.8.20 or later. sudo-rs (Ubuntu's default from 25.10) and older sudo don't support deadlines, so there, don't offer it; say why in one line and hand over the command alone.
 
-If they pick the grant, ask how long: 15 minutes, 1 hour, 1 day or permanently. Recommend 1 hour. Before printing the command, say plainly: for that long, **any** process running as their user on the server can run any command as root without a password. Permanent lasts across reboots until they turn it off.
+If they pick the grant, ask how long: 15 minutes, 1 hour or 1 day. Recommend 1 hour. There is no permanent grant. Before printing the command, say plainly: for that long, **any** process running as their user on the server can run any command as root without a password, reboots included.
 
-## The commands
+## The command
 
-Print the block for the chosen length, exactly as written, with only `<alias>` and `<SECONDS>` filled in. Never edit any other part of it. Tell the user to paste it into their own terminal, not into Claude. It asks for their sudo password once.
+Print it exactly as written, with only `<alias>` and `<SECONDS>` filled in. Never edit any other part of it. Tell the user to paste it into their own terminal, not into Claude. It asks for their sudo password once.
 
-Timed, with `<SECONDS>` set to 900, 3600 or 86400:
+`<SECONDS>` is 900, 3600 or 86400:
 
 ```
 ssh -t <alias> 'f=$(mktemp) && d=$(date -u -d "@$(( $(date +%s) + <SECONDS> ))" +%Y%m%d%H%M%SZ) && printf "#%s ALL=(ALL) NOTAFTER=%s NOPASSWD: ALL\n" "$(id -u)" "$d" > "$f" && sudo sh -c "install -o root -g root -m 0440 $f /etc/sudoers.d/.hsops-new && visudo -cf /etc/sudoers.d/.hsops-new && mv /etc/sudoers.d/.hsops-new /etc/sudoers.d/99-hsops-nopasswd || { rm -f /etc/sudoers.d/.hsops-new; exit 1; }" && echo "hsops: grant written, until $d UTC. Tell Claude to check it." || echo "hsops: grant NOT applied."; rm -f "$f"'
-```
-
-Permanent:
-
-```
-ssh -t <alias> 'f=$(mktemp) && printf "#%s ALL=(ALL) NOPASSWD: ALL\n" "$(id -u)" > "$f" && sudo sh -c "install -o root -g root -m 0440 $f /etc/sudoers.d/.hsops-new && visudo -cf /etc/sudoers.d/.hsops-new && mv /etc/sudoers.d/.hsops-new /etc/sudoers.d/99-hsops-nopasswd || { rm -f /etc/sudoers.d/.hsops-new; exit 1; }" && echo "hsops: permanent grant written. Tell Claude to check it." || echo "hsops: grant NOT applied."; rm -f "$f"'
 ```
 
 With `access: local`, the user runs the part inside the outer single quotes on the server itself.
