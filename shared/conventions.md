@@ -80,7 +80,7 @@ Claude usually runs on the user's workstation. The profile's `access:` field dec
 - `ssh <alias>`: run as `ssh <alias> '<cmd>'`, batching read-only checks into one call. For multi-line file writes, draft the file in the scratchpad and `scp` it, or pipe a heredoc into `sudo tee`.
 - `local`: Claude runs on the server itself; run commands directly.
 
-Root commands use `sudo -n`. When sudo needs a password, hand the exact command to the user to run in their own terminal and ask for the output. Unless `user.md` turns it off or the user already declined it in this conversation, also offer a timed passwordless sudo grant as the other choice, following `shared/sudo-grant.md`. That file also says when to offer it: whenever root would help, including when you would otherwise work around a missing root check, not only when a sudo command fails.
+Root commands use `sudo -n`. When sudo needs a password, hand the exact command to the user to run in their own terminal and ask for the output. Unless `user.md` turns it off or the user already declined it in this conversation, also offer a timed passwordless sudo grant as the other choice, following `shared/sudo-grant.md`. That file also says when to offer it: as soon as you know root will help, often at planning time, as a short message of its own, not at the end of a report.
 
 ## Change level
 

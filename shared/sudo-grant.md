@@ -4,16 +4,16 @@ A timed grant that lets root commands run with `sudo -n`, so a task doesn't stal
 
 ## When to offer it
 
-Offer it the first time root would help the task and sudo needs a password. That is either of these:
+Offer it as soon as you know root will help the task and sudo needs a password. Often that is at planning time, before investigating: when the plan includes checks that need root (per-process I/O of other users' processes, SMART, `dmesg`, root-owned logs or configs), offer right after the first `sudo -n` fails, even if that was only a probe. Otherwise offer the moment it comes up mid-task:
 
 - a root command the task needs fails with "a password is required";
-- you are about to skip a check, estimate around it, or leave something untraced because you lack root. Root-free sources are fine to use, but if they leave a gap that root would close, stop and offer before reporting the gap.
+- you are about to skip a check, estimate around it, or leave something untraced because you lack root.
 
-A failed upfront probe such as `sudo -n true` is not on its own a reason to offer; it only tells you sudo needs a password. Never treat it as a reason to plan around root without offering.
+A failed probe on a task that needs no root is not a reason to offer. Never plan around root silently, and never save the offer for the end of a report.
 
-Give the user two choices:
+Make the offer its own short message: one line on what root is for, then the two choices. No findings, report or other decisions in it. Then stop and wait for the answer.
 
-1. Run the exact command in their own terminal and paste the output back.
+1. Run the exact commands in their own terminal and paste the output back.
 2. Turn on passwordless sudo, then tell Claude to carry on.
 
 Don't offer it when `user.md` has `Passwordless sudo offer: off`, or when the user already turned it down in this conversation. Picking choice 1 counts as turning it down. Then hand over each command alone for the rest of the conversation.
