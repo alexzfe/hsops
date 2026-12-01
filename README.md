@@ -71,7 +71,7 @@ In Codex, hooks can't ask yet, so the guard stops every match once instead of pr
 
 ## Passwordless sudo
 
-Some checks need root, such as per-process disk I/O or SMART data. When a command needs your sudo password, hsops hands it to you to run, and offers a timed passwordless sudo grant instead, modeled on Omarchy's toggle. You pick 15 minutes, 1 hour or 1 day, and paste one command into your own terminal. Your password never passes through Claude.
+Some checks need root, such as per-process disk I/O or SMART data. When a task needs root and sudo asks for a password, hsops says so before it starts investigating. You can run the commands yourself, or turn on a timed passwordless sudo grant, modeled on Omarchy's toggle. You pick 15 minutes, 1 hour or 1 day, and paste one command into your own terminal. Your password never passes through Claude.
 
 The command writes `/etc/sudoers.d/99-hsops-nopasswd`, checked with `visudo` first, and Claude confirms it with `sudo -n true`. Sudo stops honoring it at the deadline by itself. It needs classic sudo 1.8.20 or later, so it isn't offered on sudo-rs (Ubuntu's default from 25.10). There is no permanent grant. It also needs a POSIX login shell (not fish) and GNU or busybox `date`. Claude never writes or extends the grant itself. While it's on, **any** process running as your user on the server can run any command as root without a password. The guard hook still checks the disruptive commands Claude runs. Once the deadline passes, the file stays but does nothing. To turn it off early:
 

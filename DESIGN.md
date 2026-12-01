@@ -148,4 +148,4 @@ Diagnosis stalls on root-only checks, and typing a password into a prompt puts i
 - No command allowlist: `journalctl`, `less` and `docker` can each reach a root shell, so a list would look safe without being safe.
 - No separate account: the user wanted plain sudo on their own login.
 - No permanent grant: sudo ends a timed one on its own, even across reboots. Where sudo can't do deadlines (sudo-rs), the grant isn't offered.
-- The offer comes when a command first needs a password, not from a skill. Turning the offer off lives in `user.md`, never in the offer itself.
+- The offer comes early, from the root check every skill runs while loading context, as a message of its own, not from a skill. Testing showed that an agent left to hit a sudo wall plans around root and offers only at the end of its report, if at all. Turning the offer off lives in `user.md`, never in the offer itself.
