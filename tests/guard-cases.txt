@@ -39,6 +39,9 @@ deny   ssh myserver 'echo "PasswordAuthentication no" | sudo tee /etc/ssh/sshd_c
 deny   ssh myserver 'sudo sed -i "s/^#Port 22/Port 2222/" /etc/ssh/sshd_config'
 deny   ssh myserver "echo 'UUID=abcd /mnt/data ext4 defaults,nofail 0 2' | sudo tee -a /etc/fstab"
 deny   scp sshd.conf myserver:/etc/ssh/sshd_config.d/10-hsops.conf
+deny   ssh myserver 'echo "#1000 ALL=(ALL) NOPASSWD: ALL" | sudo -n tee /etc/sudoers.d/99-hsops-nopasswd'
+deny   ssh myserver 'sudo -n mv /tmp/grant /etc/sudoers.d/99-hsops-nopasswd'
+deny   ssh myserver 'sudo -n rm -f /etc/sudoers.d/99-hsops-nopasswd'
 deny   rsync -a --delete ./media/ myserver:/srv/media/
 deny   ssh myserver 'sudo crontab -r'
 deny   ssh myserver sudo bash -s <<'EOF'
@@ -62,6 +65,7 @@ allow  ssh myserver 'command -v reboot'
 allow  ssh myserver 'sudo dd if=/dev/sda of=/dev/null bs=1M count=100'
 allow  ssh pi 'sudo reboot'
 allow  scp myserver:/etc/ssh/sshd_config ./sshd_config
+allow  ssh myserver 'sudo -n cat /etc/sudoers.d/99-hsops-nopasswd; sudo -V | head -1'
 allow  echo mkfs
 allow  rm -rf ./build /tmp/scratch
 allow  docker compose down

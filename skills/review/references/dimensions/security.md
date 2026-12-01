@@ -15,3 +15,4 @@ Who can reach what, and what happens if they do?
   - Images with no upstream release in a long time.
 - **Secrets:** `.env` files are mode 600, and there are no secrets in compose files committed to git.
 - **Accounts:** members of the docker and sudo groups, and SSH keys in `authorized_keys` that nobody recognises.
+- **Sudo grant:** `/etc/sudoers.d/99-hsops-nopasswd` is the timed passwordless sudo grant (`shared/sudo-grant.md`). An active grant is a note with its deadline, not a finding. A rule in that file without `NOTAFTER` is **Fix now**: hsops never writes one. A file whose deadline has passed does nothing; leave it out.

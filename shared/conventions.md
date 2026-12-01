@@ -34,6 +34,8 @@ Read these before acting:
 
 Match the depth of explanation to the experience level in `user.md`. When the profile disagrees with what you observe, trust the observation and correct the profile.
 
+**Check root before investigating.** Include `sudo -n true` in the first batch of server commands. If it fails and the task will need root (per-process I/O of other users' processes, SMART, `dmesg`, `iotop`, root-owned logs or configs), stop there: read `shared/sudo-grant.md` and make the offer as a short message of its own, before any findings. Don't plan around root without offering first.
+
 ## Evidence
 
 Later sessions read the data folder as fact, so write to it only what has evidence: command output or a file seen in this session, or the user's own words. Anything else, such as an inference or a guess or something that "should be true", gets checked first with a read-only command or asked of the user. If it can't be confirmed, it doesn't get written. Preferences go into `user.md` only when the user has stated or confirmed them. Each line is one short sentence with no hedging. The evidence hook backs this up: the first write to each file in a session is sent back once, asking for the evidence, and so is any write with hedged lines.
@@ -80,7 +82,7 @@ Claude usually runs on the user's workstation. The profile's `access:` field dec
 - `ssh <alias>`: run as `ssh <alias> '<cmd>'`, batching read-only checks into one call. For multi-line file writes, draft the file in the scratchpad and `scp` it, or pipe a heredoc into `sudo tee`.
 - `local`: Claude runs on the server itself; run commands directly.
 
-Root commands use `sudo -n`. When sudo needs a password, hand the exact command to the user to run in their own terminal and ask for the output.
+Root commands use `sudo -n`. When sudo needs a password, hand the exact command to the user to run in their own terminal and ask for the output. Unless `user.md` turns it off or the user already declined it in this conversation, also offer a timed passwordless sudo grant as the other choice, following `shared/sudo-grant.md`. When root turns out to be needed later in a task, offer it then, under the same rules; never save the offer for the end of a report.
 
 ## Change level
 

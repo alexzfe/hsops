@@ -1,6 +1,6 @@
 # hsops
 
-**Version:** 0.6.2 | **Port:** none (a plugin, not a server) | **Stack:** Markdown skills, Python 3 stdlib hooks, Claude Code and Codex plugin manifests
+**Version:** 0.7.0 | **Port:** none (a plugin, not a server) | **Stack:** Markdown skills, Python 3 stdlib hooks, Claude Code and Codex plugin manifests
 
 ## What
 hsops is a Claude Code and Codex plugin of homeserver skills: setup, deploy, diagnose, monitor, back up, review (whole server, quick and changes), fix, learn and evolve. Users install it from the marketplace. Contributors develop it from a clone. Nothing here runs as a service.
@@ -41,7 +41,7 @@ skills/             One folder per skill, each with SKILL.md; review/, add-servi
 skills/evolve/      Turns repeated lessons into patterns, skill edits and new skills
 agents/reviewer.md  The one generic reviewer agent: review, plan, verify and changes modes
 hooks/              hooks.json wires guard.py and evidence.py into PreToolUse; _hook.py has shared helpers
-shared/             conventions.md (fixed rules, data folder), learning-formats.md, profile-template.md, user-template.md
+shared/             conventions.md (fixed rules, data folder), sudo-grant.md, learning-formats.md, profile-template.md, user-template.md
 tests/              run.py (hook tests), guard-cases.txt (expected guard decision per command)
 DESIGN.md           Why it is built this way. Read before restructuring.
 ROADMAP.md          Ideas for later, each needing a design pass first

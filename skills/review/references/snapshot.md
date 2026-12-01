@@ -27,6 +27,7 @@ One pass of read-only facts that every dimension reviewer starts from. Collect e
 - the effective sshd settings: `sudo -n sshd -T | grep -Ei 'passwordauth|permitroot|port|pubkey'`
 - the firewall state: `ufw status verbose`, `firewall-cmd --list-all` or `nft list ruleset`
 - `tailscale status` (if installed)
+- the hsops sudo grant: `ls -l /etc/sudoers.d/99-hsops-nopasswd; sudo -n cat /etc/sudoers.d/99-hsops-nopasswd`
 
 ## Updates and maintenance
 - pending updates (`apt list --upgradable`, `dnf check-update` or `checkupdates`), and whether automatic security updates are on

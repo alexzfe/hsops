@@ -140,3 +140,12 @@ ECC still coordinates its reviewers for multi-angle reviews (`orch-review`). Its
 **Why:** the skills used to list five or more things to "ask about" with no pacing, which tends to become one long questionnaire, including questions a command answers (`storage.md` asked about RAM after phase 1 had recorded it). The rounds come from the grilling skill. The recommendations come from superpowers' brainstorming: a default the user never heard is one they couldn't reject.
 
 **The alternative:** brainstorming asks one question per message. That's slower when several questions are independent, which is common in setup.
+
+## Passwordless sudo is a timed grant the user turns on, not something Claude asks for
+
+Diagnosis stalls on root-only checks, and typing a password into a prompt puts it in the session. So hsops offers a sudoers rule with a `NOTAFTER` deadline (`shared/sudo-grant.md`), modeled on Omarchy's toggle. The user runs the command in their own terminal, so the password never reaches Claude, and Claude never writes or extends the grant itself.
+
+- No command allowlist: `journalctl`, `less` and `docker` can each reach a root shell, so a list would look safe without being safe.
+- No separate account: the user wanted plain sudo on their own login.
+- No permanent grant: sudo ends a timed one on its own, even across reboots. Where sudo can't do deadlines (sudo-rs), the grant isn't offered.
+- The offer comes early, from the root check every skill runs while loading context, as a message of its own, not from a skill. Testing showed that an agent left to hit a sudo wall plans around root and offers only at the end of its report, if at all. Turning the offer off lives in `user.md`, never in the offer itself.
