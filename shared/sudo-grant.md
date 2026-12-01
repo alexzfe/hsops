@@ -4,7 +4,14 @@ A timed grant that lets root commands run with `sudo -n`, so a task doesn't stal
 
 ## When to offer it
 
-When a `sudo -n` command fails because sudo needs a password, give the user two choices:
+Offer it the first time root would help the task and sudo needs a password. That is either of these:
+
+- a root command the task needs fails with "a password is required";
+- you are about to skip a check, estimate around it, or leave something untraced because you lack root. Root-free sources are fine to use, but if they leave a gap that root would close, stop and offer before reporting the gap.
+
+A failed upfront probe such as `sudo -n true` is not on its own a reason to offer; it only tells you sudo needs a password. Never treat it as a reason to plan around root without offering.
+
+Give the user two choices:
 
 1. Run the exact command in their own terminal and paste the output back.
 2. Turn on passwordless sudo, then tell Claude to carry on.
