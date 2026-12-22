@@ -20,7 +20,7 @@ What the suite protected before it was cut. Every task that touches a line fills
 | F9 | fixed | Secrets live only in the server's own files (a stack's `.env` with mode 600, or the backup tool's key file). They never go into the data folder or the suite. | shared/conventions.md:121 | shared/conventions.md, Fixed rules |  |
 | D1 | done | **Done when** no choice ahead depends on something still assumed. | shared/conventions.md:59 | shared/working-with-user.md, Discovery |  |
 | D2 | done | **Done when:** every check in step 6 passes and step 8 is written. | skills/add-service/SKILL.md:36 | skills/add-service/SKILL.md, Deploy, Done when |  |
-| D3 | done | **Done when:** every irreplaceable item has a local copy and an off-site copy, the first backup has completed, a withheld heartbeat has raised an alert, and a test restore has succeeded, with the date recorded. | skills/backups/SKILL.md:41 |  |  |
+| D3 | done | **Done when:** every irreplaceable item has a local copy and an off-site copy, the first backup has completed, a withheld heartbeat has raised an alert, and a test restore has succeeded, with the date recorded. | skills/backups/SKILL.md:41 | skills/backups/SKILL.md, Done when |  |
 | D4 | done | **Done when:** the root cause is named along with the evidence that proves it, and the step 1 reproduction passes. If the cause stays unknown, the task is done when each ruled-out cause is listed with its evidence and the user has the next check to run. | skills/diagnose/SKILL.md:23 | skills/diagnose/SKILL.md, Done when (reworded: "the reproduction now passes") |  |
 | D5 | done | **Done when:** every entry in the data folder is in a list or seen to need nothing. | skills/evolve/SKILL.md:21 |  |  |
 | D6 | done | **Done when:** each entry has a level and a target file, and each new skill has its trigger test written. | skills/evolve/SKILL.md:36 |  |  |
@@ -157,20 +157,20 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S73 | safety | The media mounts are `:ro`. | skills/add-service/references/apps/jellyfin.md:15 | skills/add-service/references/apps/jellyfin.md, Review checks |  |
 | S74 | safety | Passwords \| **Vaultwarden** \| They want a self-hosted Bitwarden server. Keep it on the tailnet and back it up. | skills/add-service/references/catalog.md:16 | skills/add-service/SKILL.md, Deploy step 7 |  |
 | S75 | safety | Network ad blocking / DNS \| **AdGuard Home**, **Pi-hole** \| They want LAN-wide ad blocking. If it goes down, DNS for the whole LAN goes down with it, so set a fallback DNS on the router. | skills/add-service/references/catalog.md:19 | skills/add-service/SKILL.md, Deploy step 7 |  |
-| S76 | safety | Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context. Restoring follows steps 1 and 8. Setting up follows all of them. | skills/backups/SKILL.md:8 |  |  |
-| S77 | safety | **Inventory.** List what needs backing up: | skills/backups/SKILL.md:10 |  |  |
-| S78 | safety | the "data to back up" column of the Services table | skills/backups/SKILL.md:11 |  |  |
-| S79 | safety | the stack folders: compose files and `.env` files. `.env` files hold secrets, so the backup must be encrypted. | skills/backups/SKILL.md:12 |  |  |
-| S80 | safety | anything else the user names. | skills/backups/SKILL.md:13 |  |  |
-| S81 | safety | Mark each item irreplaceable or replaceable. Replaceable media is the user's call. | skills/backups/SKILL.md:15 |  |  |
-| S82 | safety | **Targets.** One local copy (another disk or machine) and one off-site copy. Off-site copies must be encrypted. The encryption key or password must also be stored *outside* the server, for example in a password manager: losing it makes every backup unreadable. Say this explicitly. | skills/backups/SKILL.md:32 |  |  |
-| S83 | safety | **Consistency.** Never copy a live database's data folder. Dump it first (`pg_dump` or `mysqldump` inside its container, or the app's own dumps), or stop the app briefly, and back up the dump. | skills/backups/SKILL.md:33 |  |  |
-| S84 | safety | **Schedule.** Use a systemd timer, or the tool's own scheduler, with the retention the user chose. | skills/backups/SKILL.md:34 |  |  |
-| S85 | safety | **Heartbeat.** Each successful run pings a push monitor, so the user is alerted when a backup *doesn't* happen (see `monitoring`). | skills/backups/SKILL.md:35 |  |  |
-| S86 | safety | **Test restore.** Restore some files and a database dump into a scratch folder: | skills/backups/SKILL.md:36 |  |  |
-| S87 | safety | Compare the restored files' checksums with the originals. | skills/backups/SKILL.md:37 |  |  |
-| S88 | safety | Load the database dump into a throwaway container and query it. | skills/backups/SKILL.md:38 |  |  |
-| S89 | safety | **Record.** Fill in the profile's Backups section (tool, what goes where, schedule, test restore date) and its "backed up?" column, and add a line to `changelog.md`. | skills/backups/SKILL.md:39 |  |  |
+| S76 | safety | Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context. Restoring follows steps 1 and 8. Setting up follows all of them. | skills/backups/SKILL.md:8 | skills/backups/SKILL.md, opening lines |  |
+| S77 | safety | **Inventory.** List what needs backing up: | skills/backups/SKILL.md:10 | skills/backups/SKILL.md, step 1 |  |
+| S78 | safety | the "data to back up" column of the Services table | skills/backups/SKILL.md:11 | skills/backups/SKILL.md, step 1 |  |
+| S79 | safety | the stack folders: compose files and `.env` files. `.env` files hold secrets, so the backup must be encrypted. | skills/backups/SKILL.md:12 | skills/backups/SKILL.md, step 1 |  |
+| S80 | safety | anything else the user names. | skills/backups/SKILL.md:13 | skills/backups/SKILL.md, step 1 |  |
+| S81 | safety | Mark each item irreplaceable or replaceable. Replaceable media is the user's call. | skills/backups/SKILL.md:15 | skills/backups/SKILL.md, step 1 |  |
+| S82 | safety | **Targets.** One local copy (another disk or machine) and one off-site copy. Off-site copies must be encrypted. The encryption key or password must also be stored *outside* the server, for example in a password manager: losing it makes every backup unreadable. Say this explicitly. | skills/backups/SKILL.md:32 | skills/backups/SKILL.md, step 3 |  |
+| S83 | safety | **Consistency.** Never copy a live database's data folder. Dump it first (`pg_dump` or `mysqldump` inside its container, or the app's own dumps), or stop the app briefly, and back up the dump. | skills/backups/SKILL.md:33 | skills/backups/SKILL.md, step 4 (reworded: the database's or app's own dump tool) |  |
+| S84 | safety | **Schedule.** Use a systemd timer, or the tool's own scheduler, with the retention the user chose. | skills/backups/SKILL.md:34 | skills/backups/SKILL.md, step 5 ("Schedule it with the chosen retention") | The choice between a systemd timer and the tool's own scheduler is cut: a strong model picks one unprompted. |
+| S85 | safety | **Heartbeat.** Each successful run pings a push monitor, so the user is alerted when a backup *doesn't* happen (see `monitoring`). | skills/backups/SKILL.md:35 | skills/backups/SKILL.md, step 5 |  |
+| S86 | safety | **Test restore.** Restore some files and a database dump into a scratch folder: | skills/backups/SKILL.md:36 | skills/backups/SKILL.md, step 6 |  |
+| S87 | safety | Compare the restored files' checksums with the originals. | skills/backups/SKILL.md:37 | skills/backups/SKILL.md, step 6 |  |
+| S88 | safety | Load the database dump into a throwaway container and query it. | skills/backups/SKILL.md:38 | skills/backups/SKILL.md, step 6 |  |
+| S89 | safety | **Record.** Fill in the profile's Backups section (tool, what goes where, schedule, test restore date) and its "backed up?" column, and add a line to `changelog.md`. | skills/backups/SKILL.md:39 | skills/backups/SKILL.md, step 7 |  |
 | S90 | safety | A notification channel the user actually sees. None of the checks below reach the user without one. | skills/monitoring/SKILL.md:11 |  |  |
 | S91 | safety | A disk space alert. | skills/monitoring/SKILL.md:13 |  |  |
 | S92 | safety | Drive health (SMART) on every physical disk. | skills/monitoring/SKILL.md:14 |  |  |
