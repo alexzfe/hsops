@@ -5,7 +5,7 @@ description: Use at the end of any task that changed a homeserver, or when the u
 
 # Review changes
 
-One reviewer looks only at what a task changed, from a clean context, so the session that made a change isn't the only one to judge it. Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context.
+One reviewer looks only at what a task changed, from a clean context, so the session that made a change isn't the only one to judge it. Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says.
 
 ## 1. Gather
 
@@ -15,8 +15,8 @@ Collect the changes: this task's `changelog.md` lines, the plans or commands run
 
 ## 2. Review
 
-- **With subagents (Claude Code):** start one `hsops:reviewer` agent in **changes** mode. Give it the changes, the server's `access:` value, the baseline if there is one, and the absolute paths of `shared/conventions.md`, the profile and `../review/references/dimensions/`.
-- **Without subagents (Codex):** follow the Changes mode in `../../agents/reviewer.md` in this session.
+- **With subagents (Claude Code):** start one `hsops:reviewer` agent in **changes** mode. Give it the changes, the server's `access:` value, the baseline if there is one, and the absolute paths of `shared/conventions.md`, the profile, `../review/references/dimensions/` and the lesson files that exist: the server's `lessons.md`, the data folder's `general/review.md`, and `lessons.md` in `../review/references/`.
+- **Without subagents (Codex):** follow the Changes mode in `../../agents/reviewer.md` in this session, with the same inputs and the profile read in full.
 
 **Done when:** the review has returned, or reported as failed with the reason.
 
