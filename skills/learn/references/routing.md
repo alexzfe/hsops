@@ -26,6 +26,8 @@ The brief shows each lesson's pick, general or server, so the user can flip it.
 | A sighting of a lesson already on file | that lesson's line: add the occurrence to its tag, never a near-duplicate line |
 | A skill-edit candidate, a skill candidate, or a severe candidate as a safety edit | `~/.config/hsops/general/candidates.md`, the ledger |
 
+Lessons from `review`, `quick-review` and `review-changes` are all filed under `review`, in `general/` and in the suite.
+
 `## Know first` holds at most 10 one-line lessons. When it is full, name the line the new one replaces; that line moves to `lessons.md`. A lesson lives in one of the two, never both.
 
 A ledger entry that already exists gets the new occurrence added to its `Seen:` line, keyed as in `## Occurrences`, rather than a second entry.

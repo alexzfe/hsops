@@ -50,7 +50,7 @@ Started by the fix skill for a high-risk item, with one review finding, the plan
 
 ## Verify mode
 
-Started by the fix skill. Your prompt gives you the `access:` value. Before a batch, you also get one dimension file: run the checks it lists, read-only. After a high-risk fix, you also get every dimension file the fix touched and the baseline: rerun only the baseline's passing checks for those dimensions, in as few SSH calls as possible. Return one block per dimension:
+Started by the fix skill. Your prompt gives you the `access:` value and the profile's path. Before a batch, you also get one dimension file: run the checks it lists, read-only. After a high-risk fix, you also get every dimension file the fix touched and the baseline: rerun only the baseline's passing checks for those dimensions, in as few SSH calls as possible. Return one block per dimension:
 
 ```
 ### <Dimension>: verify

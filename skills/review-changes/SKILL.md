@@ -15,7 +15,7 @@ Collect the changes: this task's `changelog.md` lines, the plans or commands run
 
 ## 2. Review
 
-- **With subagents (Claude Code):** start one `hsops:reviewer` agent in **changes** mode. Give it the changes, the server's `access:` value, the baseline if there is one, and the absolute paths of `shared/conventions.md`, the profile, `../review/references/dimensions/` and the lesson files that exist: the server's `lessons.md`, the data folder's `general/review.md`, and `lessons.md` in `../review/references/`.
+- **With subagents (Claude Code):** start one `hsops:reviewer` agent in **changes** mode. Give it the changes, the server's `access:` value, the baseline if there is one, and the absolute paths of `shared/conventions.md`, the profile, `../review/references/dimensions/` and the lesson files that exist: the server's `lessons.md`, the data folder's `general/review.md`, and `lessons.md` in `../review/references/`, plus the same two lesson files of the skill that made the change.
 - **Without subagents (Codex):** follow the Changes mode in `../../agents/reviewer.md` in this session, with the same inputs and the profile read in full.
 
 **Done when:** the review has returned, or reported as failed with the reason.

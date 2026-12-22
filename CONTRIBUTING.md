@@ -12,7 +12,7 @@ cd hsops
 ./setup.sh
 ```
 
-`setup.sh` checks `python3`, runs the hook tests and prints how to load the plugin from your clone:
+`setup.sh` checks `python3`, runs the hook tests and document checks, and prints how to load the plugin from your clone:
 
 ```bash
 claude --plugin-dir /path/to/hsops          # Claude Code
@@ -39,7 +39,7 @@ The tests cover the guard and evidence hooks, and check the documents: paths, li
 
 ## Style notes
 
-- **Skills are instructions.** Write `SKILL.md` files as steps Claude can follow. Say what to check, what to ask the user and what never to do.
+- **Skills are instructions.** State the goal, the rules that hold and "Done when", and leave ordinary steps to the model. Say what to ask the user and what never to do.
 - **Descriptions say when.** A skill's `description` starts with "Use when…" and lists triggers, symptoms and app names, never the skill's steps. Agents follow a summary instead of reading the skill.
 - **Ask in rounds.** When a skill needs input from the user, point it at the Discovery section of `shared/working-with-user.md` rather than writing a list of questions to ask.
 - **Keep only what a model can't know.** A line stays only if it is a user or suite decision, a gotcha a strong model would get wrong, something DESIGN.md, the git history or a test run shows agents fail without, or what makes two runs comparable. Delete the rest instead of moving it. A safety step always stays.

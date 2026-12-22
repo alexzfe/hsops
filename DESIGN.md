@@ -172,18 +172,18 @@ Everything else is deleted, not moved. A safety step stays even when a length ta
 
 General lessons live in `references/lessons.md` files and app files, so they no longer pile up in `SKILL.md`.
 
-**Know first lines are never demoted.** `evolve` may copy from one, but leaves it in place unless it is proven wrong or another line that also loads up front covers it. A line that loads only on a trigger can't stop a wrong read-only answer.
+**Know first lines are never demoted.** `evolve` may copy from one, but leaves it in place unless it is proven wrong or another line that also loads up front covers it. A line that loads only on a trigger can't stop a wrong read-only answer. The one exception is `learn`'s swap: when the section is full, the line a new one replaces moves to `lessons.md`, and the user approves it.
 
-**Test results:** four made-up cases, 3 runs each per suite, on Opus 5.6, with file reading only: a question a Know first line answers, a broken service whose obvious fix a server lesson forbids, planning a new app where a lesson moves the stack folder, and planning backups on a read-only server where a lesson rules out one target. The old and new suite both got all 12 right, and every new-suite run read the lessons before its first proposal. Words of files read per run:
+**Test results:** four made-up cases, 3 runs each per suite, on Opus 5.6, with file reading only: a question a Know first line answers, a broken service whose obvious fix a server lesson forbids, planning a new app where a lesson moves the stack folder, and planning backups on a read-only server where a lesson rules out one target. The old and new suite both got all 12 right, and every new-suite run that proposed something read the lessons first. Words of files read per run:
 
 | Case | New | Old |
 |---|---|---|
 | Know first question | 1,544 (one run 2,223) | 2,353 |
 | Broken service | 2,628 | 3,028 |
-| New app | 2,783 (one run 3,533) | 2,652 |
+| New app | 2,783 | 2,652 (one run 3,533) |
 | Backups | 3,666 | 4,076 |
 
-The saving per task is modest, and the new-app case shows none. All 12 new runs opened the whole profile, which led to the `sed` line in the conventions; in 6 reruns the answers stayed right. This is one model and small made-up data folders, and the old suite got these cases right too, so the test shows no loss rather than a gain in answers.
+The saving per task is modest, and the new-app case shows none. The table was measured before the profile line was sharpened: all 12 new runs opened the whole profile, which led to the `sed` line in the conventions. In 6 reruns the answers stayed right. Those reruns used a different measure, words returned to the agent: the question, new 1,999 to 2,420 against old 2,520; the new app, new 3,200 to 4,107 against old 4,006 (one old run each). This is one model and small made-up data folders, and the old suite got these cases right too, so the test shows no loss rather than a gain in answers.
 
 **The cost:**
 
