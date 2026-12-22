@@ -57,7 +57,7 @@ Check Maintainer mode in learn's routing file first: it decides where every draf
 
 ## 5. Approve
 
-Present a brief in the message (see "Asking for approval" in the conventions), grouped as **Promotions**, **Patterns**, **Skill edits** (safety edits first), **New skills** and **Prunes**. Each item gets one line on why, with its cost or severe event and its count and sessions, then its diff. A re-proposed declined entry shows its earlier reason next to the new evidence. End with a short question asking which to write.
+Present a brief in the message (see "Asking for approval" in `shared/working-with-user.md`), grouped as **Promotions**, **Patterns**, **Skill edits** (safety edits first), **New skills** and **Prunes**. Each item gets one line on why, with its cost or severe event and its count and sessions, then its diff. A re-proposed declined entry shows its earlier reason next to the new evidence. End with a short question asking which to write.
 
 **Done when:** the user has said which items to write.
 

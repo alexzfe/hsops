@@ -13,7 +13,7 @@ Read `../../shared/conventions.md` (relative to this skill's directory) first an
    - anything else the user names.
    
    Mark each item irreplaceable or replaceable. Replaceable media is the user's call.
-2. **Needs.** Measure the data size with `du` first. Then cover this ground in Discovery rounds (conventions):
+2. **Needs.** Measure the data size with `du` first. Then cover this ground in Discovery rounds (`shared/working-with-user.md`):
    - their upload bandwidth (estimate how long the first off-site upload will take)
    - their budget for off-site storage
    - where an off-site copy could live: cloud object storage, a friend's server, a second box on the tailnet

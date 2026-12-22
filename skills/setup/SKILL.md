@@ -13,7 +13,7 @@ Setup records **facts**, each with its evidence (see the evidence rule in the co
 
 ## Phase 0: Starting point
 
-1. If `~/.config/hsops/user.md` is missing, settle in one Discovery round (conventions) the user's experience level, how much explanation they want and how much Claude may change without asking (the change level), then create it from `../../shared/user-template.md`. On first creation of `~/.config/hsops/`, offer `git init` (and a private remote) for it.
+1. If `~/.config/hsops/user.md` is missing, settle in one Discovery round (`shared/working-with-user.md`) the user's experience level, how much explanation they want and how much Claude may change without asking (the change level), then create it from `../../shared/user-template.md`. On first creation of `~/.config/hsops/`, offer `git init` (and a private remote) for it.
 2. Ask where the user is starting from:
    - **Bare hardware** (no OS yet): follow `references/install-os.md`, then return here at phase 1.
    - **Fresh OS:** continue below.
@@ -72,7 +72,7 @@ For Tailscale, run `tailscale up`; opening the login URL is the user's step.
 
 ## Phase 4: Docker
 
-Install Docker Engine and the Compose plugin from the source the distro table names. Adding the admin user to the `docker` group makes that user root-equivalent; say so, and let the user choose. With an NVIDIA GPU, also install nvidia-container-toolkit and confirm `nvidia-smi` runs in a container.
+Install Docker Engine and the Compose plugin from Docker's own apt or dnf repo (on Ubuntu, not the snap); on Arch, use the distro's `docker` and `docker-compose`. Adding the admin user to the `docker` group makes that user root-equivalent; say so, and let the user choose. With an NVIDIA GPU, also install nvidia-container-toolkit and confirm `nvidia-smi` runs in a container.
 
 **Done when:** `docker run --rm hello-world` and `docker compose version` both succeed as the admin user.
 

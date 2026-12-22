@@ -61,7 +61,7 @@ Size limits: a SKILL.md stays under about 100 lines and a reference file under a
 
 ## 4. Approve and write
 
-Present the edits as a brief in the message itself (see "Asking for approval" in the conventions), grouped by destination:
+Present the edits as a brief in the message itself (see "Asking for approval" in `shared/working-with-user.md`), grouped by destination:
 
 - for each lesson: one line saying what it is and why it matters, its pick (general or server) so the user can flip it, then its diff
 - each sighting, skill edit and ledger entry, with its event, `Cost:` and any `Severe:`

@@ -14,7 +14,7 @@ Monitoring is worth having for the failures that would otherwise go unnoticed: a
    4. Drive health (SMART) on every physical disk.
    5. Backup freshness: a heartbeat that alerts when a backup *doesn't* report in.
    6. Host and container metrics with history.
-2. **Choose tools with the user.** Count the hosts from the data folder's `servers/`. In a Discovery round (conventions), cover how much they want to run and learn, and whether they want dashboards. Then discuss what fits:
+2. **Choose tools with the user.** Count the hosts from the data folder's `servers/`. In a Discovery round (`shared/working-with-user.md`), cover how much they want to run and learn, and whether they want dashboards. Then discuss what fits:
 
    | Need | Options |
    |---|---|

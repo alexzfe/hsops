@@ -9,7 +9,7 @@ A deep look at one whole server: a shared snapshot, one reviewer per dimension, 
 
 ## 1. Priorities
 
-Confirm the profile's Priorities with the user, or settle them in a Discovery round (conventions):
+Confirm the profile's Priorities with the user, or settle them in a Discovery round (`shared/working-with-user.md`):
 
 - what matters most: data safety, security, reliability, performance, power and cost, low upkeep, noise
 - constraints: budget, fixed hardware, times when downtime isn't acceptable.
