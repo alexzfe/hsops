@@ -28,10 +28,10 @@ Always read, before acting: `user.md`, and the server's `profile.md` down to `##
 
 Read the rest when its trigger comes up. A missing file counts as empty.
 
-- **Lessons:** before you propose or make a change to the server, before you judge it in a review, and as soon as something fails or surprises you. Read the server's `lessons.md`, `general/<skill>.md`, the skill's own `<this skill>/references/lessons.md`, and any pattern in its `references/patterns/` or `general/patterns/<skill>/` whose name matches the task. Work done under another skill loads that skill's lessons too.
+- **Lessons:** before you propose or make a change to the server, before you judge it in a review, and as soon as something fails or surprises you. Read the server's `lessons.md`, `general/<skill>.md`, the suite's `skills/<skill>/references/lessons.md`, and any pattern whose name matches the task, in the suite's `skills/<skill>/references/patterns/` or the data folder's `general/patterns/<skill>/`. Work done under another skill loads that skill's lessons too.
 - **The rest of `profile.md`:** when the task needs that section.
 - **The last ~20 lines of `changelog.md`:** when something broke, and before you propose or make a change.
-- **`shared/working-with-user.md`:** before you ask questions, offer options, ask for approval or report on a batch.
+- **`shared/working-with-user.md`:** before you ask questions, offer options, ask for approval, start a background agent, or report on work with several stages.
 
 When the profile disagrees with what you observe, trust the observation and correct the profile. Match the depth of explanation to `user.md`. In every reply, lead with the outcome and give review items their plain name, never a bare ID.
 
