@@ -10,7 +10,7 @@ Agree on one with the user (Discovery, `shared/working-with-user.md`): how much 
 
 Download it from the distro's official site and check it against the published checksum with `sha256sum -c`, plus the signature where one is published.
 
-On a Raspberry Pi, use Raspberry Pi Imager instead of steps 2 and 3. Its OS customisation presets the hostname, user, SSH key and Wi-Fi, so the first boot is already headless.
+On a Raspberry Pi, use Raspberry Pi Imager instead of steps 2 and 3, with a 64-bit Lite image. Its OS customisation presets the hostname, user, SSH key and Wi-Fi, so the first boot is already headless.
 
 ## 3. Make the USB stick
 

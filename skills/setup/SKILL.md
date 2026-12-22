@@ -21,9 +21,9 @@ Setup records **facts**, each with its evidence. When something looks wrong, rec
 
 ## Phase 1: Hardware and OS
 
-In one read-only batch, gather what the profile's Hardware and OS sections and LAN IP line ask for, disk serials included, plus the chassis type and any battery. They give the form factor: apply its section in `references/hardware.md`.
+In one read-only batch, gather what the profile's Hardware and OS sections and LAN IP line ask for, disk serials and filesystem types included, plus the chassis type and any battery. They give the form factor: apply its section in `references/hardware.md`.
 
-Then tell the user what the hardware means for them: transcoding, RAM headroom, which disks hold the OS and data and which are unused, and plainly where it falls short of their goals. If the LAN IP can change, recommend a DHCP reservation on the router (the user's step).
+Then tell the user what the hardware means for them: transcoding, RAM headroom, which disks hold the OS and data and which are unused (no filesystem or partitions; one that has them may hold data), and plainly where it falls short of their goals. If the LAN IP can change, recommend a DHCP reservation on the router (the user's step).
 
 **Done when:** the profile's Hardware, OS and LAN IP sections are filled from command output, the form-factor checks are applied or declined, and the user has the summary.
 

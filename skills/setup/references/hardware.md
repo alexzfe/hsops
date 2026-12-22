@@ -1,6 +1,6 @@
 # Hardware gotchas by form factor
 
-Apply the section that matches the machine.
+Apply the section that matches the machine. On any machine with an iGPU, laptops included: if `/dev/dri/renderD128` is missing, a very new chip may need a newer kernel or firmware than the distro ships.
 
 ## Laptop
 
@@ -12,7 +12,6 @@ Apply the section that matches the machine.
 ## Mini PC, desktop or tower
 
 - **Power loss:** have the user set the firmware option that powers the machine on when power returns ("Restore on AC Power Loss", "AC Back" or "State after G3").
-- **Very new iGPU:** if `/dev/dri/renderD128` is missing, it may need a newer kernel or firmware than the distro ships.
 - **USB enclosures:** use ones with UAS, and expect the occasional disconnect. ZFS over USB is fragile; say so when choosing a storage layout.
 
 ## Raspberry Pi or other ARM board

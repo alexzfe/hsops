@@ -4,7 +4,9 @@
 
 The disks and RAM are already in the profile. Ask (Discovery, `shared/working-with-user.md`) which data is irreplaceable (photos, documents) and which they could download again, what disks they plan to add and whether one at a time, and how much complexity they're willing to take on. Then recommend a layout that fits.
 
-Always say it plainly: **RAID protects against a dead disk, not against deleted, corrupted or encrypted files.** Irreplaceable data also needs the `backups` skill. If SnapRAID is an option, say that its parity covers only what the last sync saw.
+Always say it plainly: **RAID protects against a dead disk, not against deleted, corrupted or encrypted files.** Irreplaceable data also needs the `backups` skill. If SnapRAID is an option, say that its parity covers only what the last sync saw. Btrfs RAID5/6 is not trusted with data.
+
+**Before formatting any disk, at first setup as well,** take it through steps 1–3 of "Adding a disk" below: identification, health, existing data and the go-ahead.
 
 ## Mounting
 
@@ -15,7 +17,7 @@ Always say it plainly: **RAID protects against a dead disk, not against deleted,
 
 ## Adding a disk
 
-1. Identify the disk the way fixed rule 5 requires: `lsblk` before and after it's connected, with its serial recorded.
+1. Identify the disk the way fixed rule 5 requires: `lsblk` before and after it's connected, with its serial recorded. For a disk that was already in the machine there is no before and after: identify it by model, size and serial, and have the user confirm all three.
 2. Check its health with `smartctl -H` and `-a`. For a used disk, read the reallocated and pending sector counts.
 3. Look for existing data with `lsblk -f` and `blkid`. Formatting destroys it, so get a go-ahead that names the device, its model and its serial.
 4. Format it or add it to the pool, following the layout already chosen.
