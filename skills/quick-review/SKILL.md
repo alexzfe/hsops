@@ -5,7 +5,7 @@ description: Use when the user asks for a quick review or quick check of their h
 
 # Quick review
 
-What can hurt the user now, and did anything change for the worse since the last review? One pass in this session, with no agents. Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context, including the newest file in `servers/<server>/reviews/` and the `changelog.md` lines since its date. Use the Priorities in the profile, asking only if none are saved.
+What can hurt the user now, and did anything change for the worse since the last review? One pass in this session, with no agents. Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says. Also read the full profile, the newest file in `servers/<server>/reviews/` and the `changelog.md` lines since its date. Ask for the user's priorities only if the profile has none.
 
 ## 1. Snapshot
 

@@ -37,7 +37,7 @@ What the suite protected before it was cut. Every task that touches a line fills
 | D17 | done | **Done when:** each remaining candidate is one short sentence with its evidence named. | skills/learn/SKILL.md:39 |  |  |
 | D18 | done | **Done when:** every harvested candidate has been written, logged, shared or declined by the user. | skills/learn/SKILL.md:82 | skills/learn/SKILL.md, 5. Offer to share upstream |  |
 | D19 | done | **Done when:** each coverage item the user chose has a check, each check has been seen to alert on the user's device, and the profile records it all. | skills/monitoring/SKILL.md:31 | skills/monitoring/SKILL.md, Done when |  |
-| D20 | done | **Done when:** the report has been presented and saved. | skills/quick-review/SKILL.md:57 |  |  |
+| D20 | done | **Done when:** the report has been presented and saved. | skills/quick-review/SKILL.md:57 | skills/quick-review/SKILL.md, 3. Report and save, Done when |  |
 | D21 | done | **Done when:** the list of changes is complete. With no changes to review, say so and stop. | skills/review-changes/SKILL.md:14 |  |  |
 | D22 | done | **Done when:** the review has returned, or reported as failed with the reason. | skills/review-changes/SKILL.md:21 |  |  |
 | D23 | done | **Done when:** the result has been shown and any problems saved. | skills/review-changes/SKILL.md:29 |  |  |
@@ -285,14 +285,14 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S201 | safety | **Compose hygiene:** one folder per stack, secrets in `.env`, hard-coded values that should be variables, stacks that are no longer used. | skills/review/references/dimensions/maintainability.md:6 | skills/review/references/dimensions/maintainability.md, Maintainability, Compose hygiene |  |
 | S202 | safety | **Config history:** whether the stack folders are in git (with `.env` ignored). | skills/review/references/dimensions/maintainability.md:7 | skills/review/references/dimensions/maintainability.md, Maintainability, Config history |  |
 | S203 | safety | **Rebuild test:** if the OS disk died today, could the server be rebuilt from the backups plus the profile? Name what's missing. | skills/review/references/dimensions/maintainability.md:9 | skills/review/references/dimensions/maintainability.md, Maintainability, Rebuild test |  |
-| S204 | safety | Collect `../review/references/snapshot.md` in one SSH call, without the compose file contents and without "Over time". Mask every secret value. Keep it in this session rather than writing a file. | skills/quick-review/SKILL.md:12 |  |  |
-| S205 | safety | SMART health, and reallocated, pending and uncorrectable counts | skills/quick-review/SKILL.md:21 |  |  |
-| S206 | safety | **Backups:** the age of the newest backup of each item in the profile, using the backup tool the profile names. Stale or missing is **Fix now**. | skills/quick-review/SKILL.md:25 |  |  |
-| S207 | safety | listening ports compared with the profile; anything public without TLS and authentication is **Fix now** (fixed rule 4) | skills/quick-review/SKILL.md:31 |  |  |
-| S208 | safety | SSH allows passwords or root login | skills/quick-review/SKILL.md:32 |  |  |
-| S209 | safety | the firewall is off | skills/quick-review/SKILL.md:33 |  |  |
-| S210 | safety | `.env` files not at mode 600: `find <stacks path> -name '.env*' ! -perm 600`. | skills/quick-review/SKILL.md:35 |  |  |
-| S211 | safety | Append the report to the newest file in `reviews/` under a dated `## Quick review` heading, because `fix` and the next review read only that file. New findings continue its numbering and are marked `open`. Regressed items become `failed: <check that failed>`. Leave every other status alone. With no review file yet, start `reviews/YYYY-MM-DD.md` and point the review line in `backlog.md` at it (conventions). | skills/quick-review/SKILL.md:55 |  |  |
+| S204 | safety | Collect `../review/references/snapshot.md` in one SSH call, without the compose file contents and without "Over time". Mask every secret value. Keep it in this session rather than writing a file. | skills/quick-review/SKILL.md:12 | skills/quick-review/SKILL.md, 1. Snapshot |  |
+| S205 | safety | SMART health, and reallocated, pending and uncorrectable counts | skills/quick-review/SKILL.md:21 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S206 | safety | **Backups:** the age of the newest backup of each item in the profile, using the backup tool the profile names. Stale or missing is **Fix now**. | skills/quick-review/SKILL.md:25 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S207 | safety | listening ports compared with the profile; anything public without TLS and authentication is **Fix now** (fixed rule 4) | skills/quick-review/SKILL.md:31 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S208 | safety | SSH allows passwords or root login | skills/quick-review/SKILL.md:32 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S209 | safety | the firewall is off | skills/quick-review/SKILL.md:33 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S210 | safety | `.env` files not at mode 600: `find <stacks path> -name '.env*' ! -perm 600`. | skills/quick-review/SKILL.md:35 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S211 | safety | Append the report to the newest file in `reviews/` under a dated `## Quick review` heading, because `fix` and the next review read only that file. New findings continue its numbering and are marked `open`. Regressed items become `failed: <check that failed>`. Leave every other status alone. With no review file yet, start `reviews/YYYY-MM-DD.md` and point the review line in `backlog.md` at it (conventions). | skills/quick-review/SKILL.md:55 | skills/quick-review/SKILL.md, 3. Report and save |  |
 | S212 | safety | One reviewer looks only at what a task changed, from a clean context, so the session that made a change isn't the only one to judge it. Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context. | skills/review-changes/SKILL.md:8 |  |  |
 | S213 | safety | **With subagents (Claude Code):** start one `hsops:reviewer` agent in **changes** mode. Give it the changes, the server's `access:` value, the baseline if there is one, and the absolute paths of `shared/conventions.md`, the profile and `../review/references/dimensions/`. | skills/review-changes/SKILL.md:18 |  |  |
 | S214 | safety | **Without subagents (Codex):** follow the Changes mode in `../../agents/reviewer.md` in this session. | skills/review-changes/SKILL.md:19 |  |  |
@@ -317,10 +317,10 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S233 | safety | **Safety edit:** goes where it prevents the problem: a check in a review dimension, a step in the skill that ran into it, a `tests/guard-cases.txt` line, or rarely a proposed fixed rule. Never a new skill. `Severe` never makes a pattern or a skill eligible. | skills/evolve/SKILL.md:33 |  |  |
 | S234 | safety | Summarise, opening with the final progress board: what changed, any deviations, what the review found, and what's left. List anything that can't be confirmed yet, such as a scheduled job that hasn't run, with the command that confirms it and when it can run. | skills/fix/SKILL.md:85 |  |  |
 | S235 | safety | Setup records **facts**, each with its evidence (see the evidence rule in the conventions). When something looks wrong, record what was observed, such as "/data has no `nofail` in fstab". Don't call it a problem and don't suggest a fix: judging it is the job of `review`. | skills/setup/SKILL.md:12 | skills/setup/SKILL.md, introduction |  |
-| S236 | safety | **Recent changes:** each changelog line since the last review is still in place, and the service it touched is healthy. | skills/quick-review/SKILL.md:18 |  |  |
-| S237 | safety | **Done items:** each item marked `done` in the last review still passes its evidence command. | skills/quick-review/SKILL.md:19 |  |  |
-| S238 | safety | pool health | skills/quick-review/SKILL.md:22 |  |  |
-| S239 | safety | every data mount in the profile is mounted. | skills/quick-review/SKILL.md:24 |  |  |
+| S236 | safety | **Recent changes:** each changelog line since the last review is still in place, and the service it touched is healthy. | skills/quick-review/SKILL.md:18 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S237 | safety | **Done items:** each item marked `done` in the last review still passes its evidence command. | skills/quick-review/SKILL.md:19 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S238 | safety | pool health | skills/quick-review/SKILL.md:22 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S239 | safety | every data mount in the profile is mounted. | skills/quick-review/SKILL.md:24 | skills/quick-review/SKILL.md, 2. Checks |  |
 | S240 | safety | node key expiry is disabled for the server (otherwise it drops off the tailnet) | skills/review/references/dimensions/networking.md:12 | skills/review/references/dimensions/networking.md, Networking, Tailscale |  |
 | S241 | safety | one disk holding everything | skills/review/references/dimensions/reliability.md:13 | skills/review/references/dimensions/reliability.md, Reliability, Single points of failure |  |
 | S242 | safety | **Power:** whether a UPS is present, and whether a graceful shutdown on low battery is configured (NUT). On a laptop, the battery acts as the UPS. | skills/review/references/dimensions/reliability.md:16 | skills/review/references/dimensions/reliability.md, Reliability, Power |  |
@@ -343,13 +343,13 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S259 | safety | **Their data:** irreplaceable (photos, documents) or replaceable (media they could download again). | skills/setup/references/storage.md:7 | skills/setup/references/storage.md, Choosing a layout |  |
 | S260 | safety | **Passed:** mark the item `done` in the review file and go on to the next one. | skills/fix/SKILL.md:74 |  |  |
 | S261 | safety | Templates for what the user sees while `fix` runs. They report the batch; they never repeat plan details. Fill them from the review file's statuses, not from memory. | skills/fix/references/reporting.md:3 |  |  |
-| S262 | safety | Answer each check from the snapshot, plus any command named here. A check that needs more goes under "Not checked"; don't dig further. | skills/quick-review/SKILL.md:16 |  |  |
-| S263 | safety | any filesystem above 85% of its space or inodes | skills/quick-review/SKILL.md:23 |  |  |
-| S264 | safety | `systemctl --failed` | skills/quick-review/SKILL.md:27 |  |  |
-| S265 | safety | containers stopped, restarting, unhealthy or OOM-killed | skills/quick-review/SKILL.md:28 |  |  |
-| S266 | safety | this boot's journal errors. | skills/quick-review/SKILL.md:29 |  |  |
-| S267 | safety | pending security updates | skills/quick-review/SKILL.md:34 |  |  |
-| S268 | safety | **Profile drift:** services, ports, disks and mounts that differ from the profile. | skills/quick-review/SKILL.md:37 |  |  |
+| S262 | safety | Answer each check from the snapshot, plus any command named here. A check that needs more goes under "Not checked"; don't dig further. | skills/quick-review/SKILL.md:16 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S263 | safety | any filesystem above 85% of its space or inodes | skills/quick-review/SKILL.md:23 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S264 | safety | `systemctl --failed` | skills/quick-review/SKILL.md:27 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S265 | safety | containers stopped, restarting, unhealthy or OOM-killed | skills/quick-review/SKILL.md:28 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S266 | safety | this boot's journal errors. | skills/quick-review/SKILL.md:29 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S267 | safety | pending security updates | skills/quick-review/SKILL.md:34 | skills/quick-review/SKILL.md, 2. Checks |  |
+| S268 | safety | **Profile drift:** services, ports, disks and mounts that differ from the profile. | skills/quick-review/SKILL.md:37 | skills/quick-review/SKILL.md, 2. Checks |  |
 | S269 | safety | `lsblk -o NAME,SIZE,TYPE,ROTA,FSTYPE,MOUNTPOINTS,MODEL,SERIAL; df -h; df -i; findmnt --fstab` | skills/review/references/snapshot.md:12 | skills/review/references/snapshot.md, Storage |  |
 | S270 | safety | Pool health where the layout uses one: `zpool status`, `btrfs device stats`, `snapraid status`, `cat /proc/mdstat` | skills/review/references/snapshot.md:15 | skills/review/references/snapshot.md, Storage |  |
 | S271 | safety | `ss -tlnpu` | skills/review/references/snapshot.md:26 | skills/review/references/snapshot.md, Network and access |  |
