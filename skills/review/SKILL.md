@@ -5,11 +5,11 @@ description: Use when the user wants their whole homeserver reviewed, audited, e
 
 # Review
 
-A deep look at one whole server: a shared snapshot, one reviewer per dimension, then recommendations merged and ranked by the user's priorities. Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context, including the newest file in `servers/<server>/reviews/`.
+Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says. Also read the full profile and the newest file in `servers/<server>/reviews/`.
 
 ## 1. Priorities
 
-Confirm the profile's Priorities with the user, or settle them in a Discovery round (conventions):
+Confirm the profile's Priorities with the user, or settle them in a Discovery round (`shared/working-with-user.md`):
 
 - what matters most: data safety, security, reliability, performance, power and cost, low upkeep, noise
 - constraints: budget, fixed hardware, times when downtime isn't acceptable.
@@ -25,7 +25,7 @@ Then choose the dimensions:
 
 ## 2. Snapshot
 
-Every dimension judges the same moment from this one snapshot, so no command runs once per agent. Collect `references/snapshot.md` in as few SSH calls as possible, and write the result to the scratchpad as `snapshot-<server>.md`. Mask every secret value (`.env` contents, passwords in compose `environment:` sections) before writing.
+Collect `references/snapshot.md` in as few SSH calls as possible, and write the result to the scratchpad as `snapshot-<server>.md`. Mask every secret value (`.env` contents, passwords in compose `environment:` sections) before writing.
 
 **Done when:** every section of snapshot.md is filled, or marked unavailable with the reason.
 
@@ -37,10 +37,11 @@ Every dimension judges the same moment from this one snapshot, so no command run
   - `shared/conventions.md`
   - the profile
   - the last review
+  - the lesson files that exist: the server's `lessons.md`, the data folder's `general/review.md`, and `lessons.md` in this skill's `references/`
   - `../add-service/references/apps/<app>.md` for each installed app.
-  
+
   Also give it the user's priorities and the server's `access:` value.
-- **Without subagents (Codex):** go through the dimensions one at a time in this session, each following its own file.
+- **Without subagents (Codex):** go through the dimensions one at a time in this session, each following its own file, with the same inputs.
 
 **Done when:** every chosen dimension has returned its findings, or reported as failed with the reason.
 
@@ -48,7 +49,7 @@ Every dimension judges the same moment from this one snapshot, so no command run
 
 - **No evidence, no finding:** a finding without an evidence line is dropped and listed under Not checked.
 - **Duplicates:** a problem reported by several dimensions becomes one finding that lists them all.
-- **Conflicts** (Security wants a port closed, Reliability needs it open; Efficiency wants disks spun down, Performance doesn't): present each one to the user as a choice, with a lean based on their priorities.
+- **Conflicts:** present each one to the user as a choice, with a lean based on their priorities.
 - **The last review:**
   - leave out items the user declined, unless the evidence has changed (and say what changed)
   - for items marked done, check that the fix is still in place
@@ -77,4 +78,4 @@ Save it to `servers/<server>/reviews/YYYY-MM-DD.md`, with every recommendation m
 
 ## Acting on it
 
-When the user picks recommendations, hand them to the `fix` skill. Optimizations follow fixed rule 7. Mark items the user turns down `declined: <reason>`.
+When the user picks recommendations, hand them to the `fix` skill. Mark items the user turns down `declined: <reason>`.

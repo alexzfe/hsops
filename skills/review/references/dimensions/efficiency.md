@@ -1,6 +1,6 @@
 # Efficiency
 
-What resources is the server wasting? Power, RAM, disk space and money.
+What power, RAM, disk space and money is the server wasting?
 
 - **Idle power:**
   - the CPU frequency governor and its C-states (`powertop` if installed)

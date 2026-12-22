@@ -11,6 +11,9 @@ updated: YYYY-MM-DD
 ## Priorities
 <what the user cares about most, in order, e.g. data safety > low upkeep > power draw; plus constraints such as budget or no downtime in the evenings>
 
+## Know first
+<at most 10 one-line lessons that would mislead even a read-only answer, or cause damage, if unknown; fixed-rule overrides stay in lessons.md>
+
 ## Hardware
 - Form factor: <laptop | mini PC | desktop | Raspberry Pi | other>
 - CPU / cores / arch:

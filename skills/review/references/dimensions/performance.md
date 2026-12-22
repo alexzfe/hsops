@@ -3,7 +3,7 @@
 Where is the server slower than its hardware allows? Every finding names the bottleneck and the measurement that shows it.
 
 - **CPU:** sustained high load, and which container causes it.
-- **Transcoding:** whether it uses the available GPU (see the app files' Review checks). Software transcoding on hardware that has a GPU is a common, large win.
+- **Transcoding:** whether it uses the available GPU (see the app files' Review checks).
 - **Memory pressure:** swap activity (`si` and `so` in vmstat), and page cache squeezed out.
 - **Disk I/O:**
   - `%util` and await from iostat

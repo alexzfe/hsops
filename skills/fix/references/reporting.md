@@ -29,7 +29,7 @@ Next: recreate node-exporter (~30 s gap in host metrics)
 - An item is ✅ done, and marked `done` in the review file, only once every fix in its Fix column has passed.
 - Statuses: ⏳ approved, ▶ running, ✅ done, ❌ failed, ⏸ paused (waiting on the user), ⏳ not run (at Close, after a stop).
 - **When:** once after approval; after each fix's checks, under its fix result; whenever the run stops for a failure or a deviation; and as the final record at Close.
-- **Skip it** for batches of one or two items. The fix result is enough.
+- **Skip it** for batches of one or two items.
 
 ## Fix result
 

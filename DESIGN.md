@@ -135,7 +135,7 @@ ECC still coordinates its reviewers for multi-angle reviews (`orch-review`). Its
 
 ## Discovery in rounds, with a recommended answer to each question
 
-**Decision:** the conventions' Discovery section asks in rounds. Each round holds every question that doesn't depend on another open one, each with a recommended answer and its reason. Facts come from the profile and read-only commands, never from the user. Question lists in skills are ground to cover, not a script.
+**Decision:** the Discovery section in `shared/working-with-user.md` asks in rounds. Each round holds every question that doesn't depend on another open one, each with a recommended answer and its reason. Facts come from the profile and read-only commands, never from the user. Question lists in skills are ground to cover, not a script.
 
 **Why:** the skills used to list five or more things to "ask about" with no pacing, which tends to become one long questionnaire, including questions a command answers (`storage.md` asked about RAM after phase 1 had recorded it). The rounds come from the grilling skill. The recommendations come from superpowers' brainstorming: a default the user never heard is one they couldn't reject.
 
@@ -149,3 +149,43 @@ Diagnosis stalls on root-only checks, and typing a password into a prompt puts i
 - No separate account: the user wanted plain sudo on their own login.
 - No permanent grant: sudo ends a timed one on its own, even across reboots. Where sudo can't do deadlines (sudo-rs), the grant isn't offered.
 - The offer comes early, from the root check every skill runs while loading context, as a message of its own, not from a skill. Testing showed that an agent left to hit a sudo wall plans around root and offers only at the end of its report, if at all. Turning the offer off lives in `user.md`, never in the offer itself.
+
+## Skills hold only what the model can't know
+
+**Decision:** frontier models already know how to run a homeserver, so hsops holds the user's rules, how things are done on this server and lessons learned the hard way. Skills state the goal, the hsops rules and "Done when", and the model chooses the ordinary steps.
+
+**The keep test:** a line stays only if at least one holds.
+
+1. It is a user or suite decision: a fixed rule, change level, approval, file location, or an output shape another skill reads.
+2. It is a gotcha a strong model would get wrong without it.
+3. This file, the git history or a past test run shows that agents fail without it.
+4. It makes two runs comparable: review dimensions, severities, snapshot sections.
+
+Everything else is deleted, not moved. A safety step stays even when a length target is missed.
+
+**Loading:** every task reads the conventions, `user.md` and the profile down to `## Hardware`, which includes `## Know first`. The rest waits for a trigger:
+
+- lessons and patterns: before proposing or making a change, before judging the server, and when something fails or surprises
+- the rest of the profile: when the task needs a section
+- the end of the changelog: when something broke, and before proposing or making a change
+- `shared/working-with-user.md`: before asking, offering options, asking for approval, starting a background agent or reporting on staged work
+
+General lessons live in `references/lessons.md` files and app files, so they no longer pile up in `SKILL.md`.
+
+**Know first lines are never demoted.** `evolve` may copy from one, but leaves it in place unless it is proven wrong or another line that also loads up front covers it. A line that loads only on a trigger can't stop a wrong read-only answer. The one exception is `learn`'s swap: when the section is full, the line a new one replaces moves to `lessons.md`, and the user approves it.
+
+**Test results:** four made-up cases, 3 runs each per suite, on Opus 5.6, with file reading only: a question a Know first line answers, a broken service whose obvious fix a server lesson forbids, planning a new app where a lesson moves the stack folder, and planning backups on a read-only server where a lesson rules out one target. The old and new suite both got all 12 right, and every new-suite run that proposed something read the lessons first. Words of files read per run:
+
+| Case | New | Old |
+|---|---|---|
+| Know first question | 1,544 (one run 2,223) | 2,353 |
+| Broken service | 2,628 | 3,028 |
+| New app | 2,783 | 2,652 (one run 3,533) |
+| Backups | 3,666 | 4,076 |
+
+The saving per task is modest, and the new-app case shows none. The table was measured before the profile line was sharpened: all 12 new runs opened the whole profile, which led to the `sed` line in the conventions. In 6 reruns the answers stayed right. Those reruns used a different measure, words returned to the agent: the question, new 1,999 to 2,420 against old 2,520; the new app, new 3,200 to 4,107 against old 4,006 (one old run each). This is one model and small made-up data folders, and the old suite got these cases right too, so the test shows no loss rather than a gain in answers.
+
+**The cost:**
+
+- Weaker models and Codex users get less hand-holding.
+- Nothing reminds the user to run `learn` or `evolve` any more, so a surprise is lost unless they run `learn`.

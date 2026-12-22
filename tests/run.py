@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Run the hook tests: python3 tests/run.py. Run before every release."""
+"""Run the hook tests and document checks: python3 tests/run.py. Run before every release."""
 
 import json
 import os
 import subprocess
 import sys
 import tempfile
+
+import docs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOKS = os.path.join(ROOT, "hooks")
@@ -140,7 +142,8 @@ def main():
         test_guard(tmp)
         test_evidence(tmp)
     test_guard_local()
-    print("all hook tests passed" if not failures else f"{failures} failed")
+    expect("docs", docs.problems(), [])
+    print("all hook tests and document checks passed" if not failures else f"{failures} failed")
     sys.exit(1 if failures else 0)
 
 

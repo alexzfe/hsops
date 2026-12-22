@@ -12,7 +12,7 @@ cd hsops
 ./setup.sh
 ```
 
-`setup.sh` checks `python3`, runs the hook tests and prints how to load the plugin from your clone:
+`setup.sh` checks `python3`, runs the hook tests and document checks, and prints how to load the plugin from your clone:
 
 ```bash
 claude --plugin-dir /path/to/hsops          # Claude Code
@@ -27,7 +27,7 @@ Read [CLAUDE.md](CLAUDE.md) for the commands and architecture, and [DESIGN.md](D
 python3 -B tests/run.py
 ```
 
-The tests cover the guard and evidence hooks. They use a temporary data folder, so they never touch your `~/.config/hsops/`. All tests must pass before you open a pull request. Run them again before any release.
+The tests cover the guard and evidence hooks, and check the documents: paths, line limits, descriptions and versions. The hook tests use a temporary data folder, so they never touch your `~/.config/hsops/`. All tests must pass before you open a pull request. Run them again before any release.
 
 ## Branches and pull requests
 
@@ -39,10 +39,11 @@ The tests cover the guard and evidence hooks. They use a temporary data folder, 
 
 ## Style notes
 
-- **Skills are instructions.** Write `SKILL.md` files as steps Claude can follow. Say what to check, what to ask the user and what never to do.
+- **Skills are instructions.** State the goal, the rules that hold and "Done when", and leave ordinary steps to the model. Say what to ask the user and what never to do.
 - **Descriptions say when.** A skill's `description` starts with "Use when…" and lists triggers, symptoms and app names, never the skill's steps. Agents follow a summary instead of reading the skill.
-- **Ask in rounds.** When a skill needs input from the user, point it at the Discovery section of `shared/conventions.md` rather than writing a list of questions to ask.
-- **Keep files short.** `SKILL.md` under about 100 lines, reference files under about 150. Split bigger content into its own file.
+- **Ask in rounds.** When a skill needs input from the user, point it at the Discovery section of `shared/working-with-user.md` rather than writing a list of questions to ask.
+- **Keep only what a model can't know.** A line stays only if it is a user or suite decision, a gotcha a strong model would get wrong, something DESIGN.md, the git history or a test run shows agents fail without, or what makes two runs comparable. Delete the rest instead of moving it. A safety step always stays.
+- **Keep files short.** `SKILL.md` at most 60 lines (`review`, `fix`, `setup`, `learn` and `evolve`: 100), reference files at most 150. Split bigger content into its own file.
 - **No personal or server data.** Never commit hostnames, IP addresses, usernames, personal paths, emails, tokens or session logs. Examples should use placeholders such as `myserver` or `/srv/media`.
 - **Hooks use only the standard library.** They run as `python3 -B`, and their output must be the JSON decision the tests expect.
 - **Fixed rules are in `shared/conventions.md`.** They protect the user's data and their access to the server. A change to a fixed rule needs a clear reason in the pull request.
@@ -67,7 +68,7 @@ This repository includes a `CLAUDE.md` that gives Claude Code the commands, arch
 claude --plugin-dir .
 ```
 
-Claude Code reads `CLAUDE.md` automatically. Use `/hsops:learn` in a clone to write general lessons straight into the suite. Review every edit with `git diff` before you commit.
+Claude Code reads `CLAUDE.md` automatically. Use `/hsops:learn` in a clone to write general lessons straight into the suite's lesson files. Review every edit with `git diff` before you commit.
 
 ## License
 

@@ -2,10 +2,9 @@
 
 ## Deploy
 
-- **Image:** `plexinc/pms-docker` or `lscr.io/linuxserver/plex`. Use `network_mode: host`; it's the simplest way to get local discovery and direct connections working.
+- **Network:** use `network_mode: host` for local discovery and direct connections.
 - **Claiming:** a `PLEX_CLAIM` token from plex.tv/claim expires about 4 minutes after it's issued. Fetch it right before the first `docker compose up`.
 - **Hardware transcoding** requires Plex Pass. Device and GPU setup is the same as in `jellyfin.md`.
-- **Library naming:** same scheme as Jellyfin.
 
 ## Review checks
 
