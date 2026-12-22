@@ -5,41 +5,37 @@ description: Use when installing, adding, updating or moving a self-hosted app o
 
 # Add or update a service
 
-Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context.
+Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says.
 
 ## Deploy
 
-1. **Check for conflicts.** Look in the profile's Services table for an app that already does the same job and for port clashes.
-2. **Choose the app.** If the user named a need rather than an app, walk the category in `references/catalog.md` with them. If `references/apps/<app>.md` exists, read its Deploy section before going further.
-3. **Fetch the upstream compose file.** The app's official docs or release page is the source of truth, because images and environment variables drift; use it instead of writing a compose file from memory.
-   - On ARM, confirm the image has an arm64 build: `docker manifest inspect <image> | grep -q arm64`.
-4. **Adapt the compose file to this server.**
-   - **Layout:** use the profile's Layout section, which may be adopted from the existing server or chosen at setup.
-   - **Secrets:** put them in `.env` with mode 600, and generate passwords with `openssl rand -base64 24`.
-   - **Restarts and versions:** set `restart: unless-stopped`, and pin the image to a version tag when the app's file asks for it.
-   - **Hardware acceleration,** following the profile:
-     - Intel iGPU: map `/dev/dri` and add the numeric GID from `getent group render`.
-     - NVIDIA: use the `deploy` GPU block.
-   - **Ownership:** set PUID/PGID, or `user:`, to match the owner of the data directories.
-   - **Port:** confirm the host port is free with `ss -tlnp`.
-5. **Get approval.** Show the user the compose file, the `.env` with secrets masked, and the target paths. On their go-ahead, write the files and run `docker compose up -d`.
-6. **Verify.** All of these must hold:
+1. **Check the profile's Services table** (read it: it sits below `## Hardware`) for an app that already does the job and for port clashes, and confirm the host port is free.
+2. **If `references/apps/<app>.md` exists,** read its Deploy section. If the user named a need, recommend for it; suggest media automation (Sonarr, Radarr) only when asked.
+3. **Start from the upstream compose file** in the app's docs or release, never from memory. On ARM, confirm each image has an arm64 build.
+4. **Adapt it to this server:** the profile's Layout; secrets in `.env` with mode 600; `restart: unless-stopped`; a pinned version tag when the app's file asks for it; PUID/PGID or `user:` matching the data's owner.
+5. **Get approval.** Show the compose file, the `.env` with secrets masked and the target paths before writing or starting anything.
+6. **Verify all four:**
    - `docker compose ps` shows the containers running, or healthy if they have a health check.
    - The logs show no errors 30 seconds after start.
-   - `curl -sI http://localhost:<port>` gets a response.
+   - The port answers on the server.
    - The user opens the app from their own device.
-   
-   Tell the user about first-run steps that are theirs, such as creating the admin account.
-7. **Decide how it's reached.** Ask whether they need the LAN, the tailnet or the public internet, with your recommendation. Access over the LAN or the tailnet (`tailscale serve`) is fine as it is. Public access follows fixed rule 4.
-8. **Record it.** Add a row to the profile's Services table, including the data that needs backing up, and add a line to `changelog.md`. If that data is irreplaceable, suggest the `backups` skill.
 
-**Done when:** every check in step 6 passes and step 8 is written.
+   Name the first-run steps that are theirs, such as creating the admin account.
+7. **Decide how it's reached.** Ask whether they need LAN, tailnet or public access, with your recommendation. LAN and tailnet (`tailscale serve`) are fine as they are; public follows fixed rule 4.
+8. **Record it:** a Services row, including the data to back up, and a `changelog.md` line. If that data is irreplaceable, suggest the `backups` skill.
+
+**Done when:** all four checks pass and the record is written.
+
+Two apps need extra care:
+
+- **Vaultwarden:** keep it on the tailnet and back it up.
+- **AdGuard Home, Pi-hole:** if it goes down, DNS for the whole LAN goes with it, so set a fallback DNS on the router.
 
 ## Update
 
-1. Read the release notes for every version between the current one and the target, looking for breaking changes and required migrations.
+1. Read the release notes for every version between the current one and the target, for breaking changes and migrations.
 2. Back up the app's database and config.
-3. Bump the tag, then run `docker compose pull && docker compose up -d`.
-4. Rerun the step 6 checks and add a line to `changelog.md`.
+3. Bump the tag, pull and restart.
+4. Rerun the four checks and add a `changelog.md` line.
 
-If something breaks, roll back by restoring the previous tag and the backup.
+If something breaks, roll back with the previous tag and the backup.

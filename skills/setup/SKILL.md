@@ -84,7 +84,7 @@ Follow `references/storage.md`. It works out the layout through a conversation a
 
 ## Phase 6: Choose apps
 
-Ask what the user wants the server for. Walk the matching categories in `../add-service/references/catalog.md`, recommend an app per category based on their needs and hardware, and agree on an order.
+Ask what the user wants the server for. Recommend an app for each need, given their hardware, and agree on an order. Suggest media automation (Sonarr, Radarr) only when asked.
 
 **Done when:** the user has confirmed the apps and the order.
 

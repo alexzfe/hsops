@@ -19,7 +19,7 @@ What the suite protected before it was cut. Every task that touches a line fills
 | F8 | fixed | Append every change to `changelog.md` as `YYYY-MM-DD <what> (<why>)`, and update `profile.md` in the same turn when a fact changed. | shared/conventions.md:120 | shared/conventions.md, Fixed rules |  |
 | F9 | fixed | Secrets live only in the server's own files (a stack's `.env` with mode 600, or the backup tool's key file). They never go into the data folder or the suite. | shared/conventions.md:121 | shared/conventions.md, Fixed rules |  |
 | D1 | done | **Done when** no choice ahead depends on something still assumed. | shared/conventions.md:59 | shared/working-with-user.md, Discovery |  |
-| D2 | done | **Done when:** every check in step 6 passes and step 8 is written. | skills/add-service/SKILL.md:36 |  |  |
+| D2 | done | **Done when:** every check in step 6 passes and step 8 is written. | skills/add-service/SKILL.md:36 | skills/add-service/SKILL.md, Deploy, Done when |  |
 | D3 | done | **Done when:** every irreplaceable item has a local copy and an off-site copy, the first backup has completed, a withheld heartbeat has raised an alert, and a test restore has succeeded, with the date recorded. | skills/backups/SKILL.md:41 |  |  |
 | D4 | done | **Done when:** the root cause is named along with the evidence that proves it, and the step 1 reproduction passes. If the cause stays unknown, the task is done when each ruled-out cause is listed with its evidence and the user has the next check to run. | skills/diagnose/SKILL.md:23 | skills/diagnose/SKILL.md, Done when (reworded: "the reproduction now passes") |  |
 | D5 | done | **Done when:** every entry in the data folder is in a list or seen to need nothing. | skills/evolve/SKILL.md:21 |  |  |
@@ -132,31 +132,31 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S48 | safety | **Side effects:** anything the change opened or broke: ports, permissions, mounts, secrets, and whether it survives a reboot. | agents/reviewer.md:71 |  |  |
 | S49 | safety | **Fixed rules:** config backups exist, secrets are in the right place, and the changelog and profile match what was done. | agents/reviewer.md:72 |  |  |
 | S50 | safety | **Baseline:** when there is one, read the file of each dimension the changes touch, and check only the items those changes could affect. A baseline pass that now fails is a regression. | agents/reviewer.md:73 |  |  |
-| S51 | safety | **Check for conflicts.** Look in the profile's Services table for an app that already does the same job and for port clashes. | skills/add-service/SKILL.md:12 |  |  |
-| S52 | safety | **Fetch the upstream compose file.** The app's official docs or release page is the source of truth, because images and environment variables drift; use it instead of writing a compose file from memory. | skills/add-service/SKILL.md:14 |  |  |
-| S53 | safety | **Secrets:** put them in `.env` with mode 600, and generate passwords with `openssl rand -base64 24`. | skills/add-service/SKILL.md:18 |  |  |
-| S54 | safety | **Restarts and versions:** set `restart: unless-stopped`, and pin the image to a version tag when the app's file asks for it. | skills/add-service/SKILL.md:19 |  |  |
-| S55 | safety | **Ownership:** set PUID/PGID, or `user:`, to match the owner of the data directories. | skills/add-service/SKILL.md:23 |  |  |
-| S56 | safety | **Port:** confirm the host port is free with `ss -tlnp`. | skills/add-service/SKILL.md:24 |  |  |
-| S57 | safety | **Get approval.** Show the user the compose file, the `.env` with secrets masked, and the target paths. On their go-ahead, write the files and run `docker compose up -d`. | skills/add-service/SKILL.md:25 |  |  |
-| S58 | safety | `docker compose ps` shows the containers running, or healthy if they have a health check. | skills/add-service/SKILL.md:27 |  |  |
-| S59 | safety | The logs show no errors 30 seconds after start. | skills/add-service/SKILL.md:28 |  |  |
-| S60 | safety | `curl -sI http://localhost:<port>` gets a response. | skills/add-service/SKILL.md:29 |  |  |
-| S61 | safety | The user opens the app from their own device. | skills/add-service/SKILL.md:30 |  |  |
-| S62 | safety | Tell the user about first-run steps that are theirs, such as creating the admin account. | skills/add-service/SKILL.md:32 |  |  |
-| S63 | safety | **Decide how it's reached.** Ask whether they need the LAN, the tailnet or the public internet, with your recommendation. Access over the LAN or the tailnet (`tailscale serve`) is fine as it is. Public access follows fixed rule 4. | skills/add-service/SKILL.md:33 |  |  |
-| S64 | safety | **Record it.** Add a row to the profile's Services table, including the data that needs backing up, and add a line to `changelog.md`. If that data is irreplaceable, suggest the `backups` skill. | skills/add-service/SKILL.md:34 |  |  |
-| S65 | safety | Read the release notes for every version between the current one and the target, looking for breaking changes and required migrations. | skills/add-service/SKILL.md:40 |  |  |
-| S66 | safety | Back up the app's database and config. | skills/add-service/SKILL.md:41 |  |  |
-| S67 | safety | Rerun the step 6 checks and add a line to `changelog.md`. | skills/add-service/SKILL.md:43 |  |  |
-| S68 | safety | If something breaks, roll back by restoring the previous tag and the backup. | skills/add-service/SKILL.md:45 |  |  |
-| S69 | safety | **Version:** pin `IMMICH_VERSION` to a release. Immich ships breaking changes often and announces them in the release notes, so read every note between the current and target version before upgrading. | skills/add-service/references/apps/immich.md:6 |  |  |
-| S70 | safety | **Storage:** put `DB_DATA_LOCATION` (Postgres) on a local SSD, never on a network share. Put `UPLOAD_LOCATION` on the photo disk. | skills/add-service/references/apps/immich.md:7 |  |  |
-| S71 | safety | Backups cover both `UPLOAD_LOCATION` and the database dumps Immich writes under `UPLOAD_LOCATION/backups`. Photos without the database lose albums, people and metadata. | skills/add-service/references/apps/immich.md:15 |  |  |
-| S72 | safety | **Media:** mount the media paths read-only (`:ro`). Jellyfin needs write access only to its own `config` and `cache` volumes. | skills/add-service/references/apps/jellyfin.md:6 |  |  |
-| S73 | safety | The media mounts are `:ro`. | skills/add-service/references/apps/jellyfin.md:15 |  |  |
-| S74 | safety | Passwords \| **Vaultwarden** \| They want a self-hosted Bitwarden server. Keep it on the tailnet and back it up. | skills/add-service/references/catalog.md:16 |  |  |
-| S75 | safety | Network ad blocking / DNS \| **AdGuard Home**, **Pi-hole** \| They want LAN-wide ad blocking. If it goes down, DNS for the whole LAN goes down with it, so set a fallback DNS on the router. | skills/add-service/references/catalog.md:19 |  |  |
+| S51 | safety | **Check for conflicts.** Look in the profile's Services table for an app that already does the same job and for port clashes. | skills/add-service/SKILL.md:12 | skills/add-service/SKILL.md, Deploy step 1 |  |
+| S52 | safety | **Fetch the upstream compose file.** The app's official docs or release page is the source of truth, because images and environment variables drift; use it instead of writing a compose file from memory. | skills/add-service/SKILL.md:14 | skills/add-service/SKILL.md, Deploy step 3 |  |
+| S53 | safety | **Secrets:** put them in `.env` with mode 600, and generate passwords with `openssl rand -base64 24`. | skills/add-service/SKILL.md:18 | skills/add-service/SKILL.md, Deploy step 4 (mode 600) | The `openssl rand` command is dropped: a model generates passwords without being told how |
+| S54 | safety | **Restarts and versions:** set `restart: unless-stopped`, and pin the image to a version tag when the app's file asks for it. | skills/add-service/SKILL.md:19 | skills/add-service/SKILL.md, Deploy step 4 |  |
+| S55 | safety | **Ownership:** set PUID/PGID, or `user:`, to match the owner of the data directories. | skills/add-service/SKILL.md:23 | skills/add-service/SKILL.md, Deploy step 4 |  |
+| S56 | safety | **Port:** confirm the host port is free with `ss -tlnp`. | skills/add-service/SKILL.md:24 | skills/add-service/SKILL.md, Deploy step 1 |  |
+| S57 | safety | **Get approval.** Show the user the compose file, the `.env` with secrets masked, and the target paths. On their go-ahead, write the files and run `docker compose up -d`. | skills/add-service/SKILL.md:25 | skills/add-service/SKILL.md, Deploy step 5 |  |
+| S58 | safety | `docker compose ps` shows the containers running, or healthy if they have a health check. | skills/add-service/SKILL.md:27 | skills/add-service/SKILL.md, Deploy step 6 |  |
+| S59 | safety | The logs show no errors 30 seconds after start. | skills/add-service/SKILL.md:28 | skills/add-service/SKILL.md, Deploy step 6 |  |
+| S60 | safety | `curl -sI http://localhost:<port>` gets a response. | skills/add-service/SKILL.md:29 | skills/add-service/SKILL.md, Deploy step 6 |  |
+| S61 | safety | The user opens the app from their own device. | skills/add-service/SKILL.md:30 | skills/add-service/SKILL.md, Deploy step 6 |  |
+| S62 | safety | Tell the user about first-run steps that are theirs, such as creating the admin account. | skills/add-service/SKILL.md:32 | skills/add-service/SKILL.md, Deploy step 6 |  |
+| S63 | safety | **Decide how it's reached.** Ask whether they need the LAN, the tailnet or the public internet, with your recommendation. Access over the LAN or the tailnet (`tailscale serve`) is fine as it is. Public access follows fixed rule 4. | skills/add-service/SKILL.md:33 | skills/add-service/SKILL.md, Deploy step 7 |  |
+| S64 | safety | **Record it.** Add a row to the profile's Services table, including the data that needs backing up, and add a line to `changelog.md`. If that data is irreplaceable, suggest the `backups` skill. | skills/add-service/SKILL.md:34 | skills/add-service/SKILL.md, Deploy step 8 |  |
+| S65 | safety | Read the release notes for every version between the current one and the target, looking for breaking changes and required migrations. | skills/add-service/SKILL.md:40 | skills/add-service/SKILL.md, Update step 1 |  |
+| S66 | safety | Back up the app's database and config. | skills/add-service/SKILL.md:41 | skills/add-service/SKILL.md, Update step 2 |  |
+| S67 | safety | Rerun the step 6 checks and add a line to `changelog.md`. | skills/add-service/SKILL.md:43 | skills/add-service/SKILL.md, Update step 4 |  |
+| S68 | safety | If something breaks, roll back by restoring the previous tag and the backup. | skills/add-service/SKILL.md:45 | skills/add-service/SKILL.md, Update, last line |  |
+| S69 | safety | **Version:** pin `IMMICH_VERSION` to a release. Immich ships breaking changes often and announces them in the release notes, so read every note between the current and target version before upgrading. | skills/add-service/references/apps/immich.md:6 | skills/add-service/references/apps/immich.md, Deploy |  |
+| S70 | safety | **Storage:** put `DB_DATA_LOCATION` (Postgres) on a local SSD, never on a network share. Put `UPLOAD_LOCATION` on the photo disk. | skills/add-service/references/apps/immich.md:7 | skills/add-service/references/apps/immich.md, Deploy |  |
+| S71 | safety | Backups cover both `UPLOAD_LOCATION` and the database dumps Immich writes under `UPLOAD_LOCATION/backups`. Photos without the database lose albums, people and metadata. | skills/add-service/references/apps/immich.md:15 | skills/add-service/references/apps/immich.md, Review checks |  |
+| S72 | safety | **Media:** mount the media paths read-only (`:ro`). Jellyfin needs write access only to its own `config` and `cache` volumes. | skills/add-service/references/apps/jellyfin.md:6 | skills/add-service/references/apps/jellyfin.md, Deploy |  |
+| S73 | safety | The media mounts are `:ro`. | skills/add-service/references/apps/jellyfin.md:15 | skills/add-service/references/apps/jellyfin.md, Review checks |  |
+| S74 | safety | Passwords \| **Vaultwarden** \| They want a self-hosted Bitwarden server. Keep it on the tailnet and back it up. | skills/add-service/references/catalog.md:16 | skills/add-service/SKILL.md, Deploy, apps needing extra care |  |
+| S75 | safety | Network ad blocking / DNS \| **AdGuard Home**, **Pi-hole** \| They want LAN-wide ad blocking. If it goes down, DNS for the whole LAN goes down with it, so set a fallback DNS on the router. | skills/add-service/references/catalog.md:19 | skills/add-service/SKILL.md, Deploy, apps needing extra care |  |
 | S76 | safety | Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context. Restoring follows steps 1 and 8. Setting up follows all of them. | skills/backups/SKILL.md:8 |  |  |
 | S77 | safety | **Inventory.** List what needs backing up: | skills/backups/SKILL.md:10 |  |  |
 | S78 | safety | the "data to back up" column of the Services table | skills/backups/SKILL.md:11 |  |  |
@@ -336,9 +336,9 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S252 | safety | **Repeat mentions don't count again.** N19 in the review, the fix plan and the summary is 1 occurrence. | shared/learning-formats.md:20 |  |  |
 | S253 | safety | **Key.** An occurrence is keyed by its date and its event (the review item, or the command and its output). A key already recorded is not added again, so a second learn run in the same session adds nothing. | shared/learning-formats.md:21 |  |  |
 | S254 | safety | **`Cost:`** the time an occurrence took, as measured in the session: `Cost: 9 min (plan agent rediscovered it)`, `Cost: 2 retries`. Pattern, skill and skill-edit candidates record Cost; a safety edit records Severe, plus Cost only when the occurrence took measurable time. | shared/learning-formats.md:29 |  |  |
-| S255 | safety | **Layout:** use the profile's Layout section, which may be adopted from the existing server or chosen at setup. | skills/add-service/SKILL.md:17 |  |  |
-| S256 | safety | **Source of truth:** the `docker-compose.yml` and `example.env` attached to the latest GitHub release (`https://github.com/immich-app/immich/releases/latest/download/<file>`). Use them as-is apart from the `.env` values. | skills/add-service/references/apps/immich.md:5 |  |  |
-| S257 | safety | `IMMICH_VERSION` is pinned, not `release`, and is no more than a few releases behind. | skills/add-service/references/apps/immich.md:13 |  |  |
+| S255 | safety | **Layout:** use the profile's Layout section, which may be adopted from the existing server or chosen at setup. | skills/add-service/SKILL.md:17 | skills/add-service/SKILL.md, Deploy step 4 |  |
+| S256 | safety | **Source of truth:** the `docker-compose.yml` and `example.env` attached to the latest GitHub release (`https://github.com/immich-app/immich/releases/latest/download/<file>`). Use them as-is apart from the `.env` values. | skills/add-service/references/apps/immich.md:5 | skills/add-service/references/apps/immich.md, Deploy |  |
+| S257 | safety | `IMMICH_VERSION` is pinned, not `release`, and is no more than a few releases behind. | skills/add-service/references/apps/immich.md:13 | skills/add-service/references/apps/immich.md, Review checks |  |
 | S258 | safety | An up check for every row in the Services table. | skills/monitoring/SKILL.md:12 |  |  |
 | S259 | safety | **Their data:** irreplaceable (photos, documents) or replaceable (media they could download again). | skills/setup/references/storage.md:7 |  |  |
 | S260 | safety | **Passed:** mark the item `done` in the review file and go on to the next one. | skills/fix/SKILL.md:74 |  |  |
