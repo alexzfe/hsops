@@ -36,7 +36,7 @@ What the suite protected before it was cut. Every task that touches a line fills
 | D16 | done | **Done when:** `review-changes` has finished and the summary is given. | skills/fix/SKILL.md:87 |  |  |
 | D17 | done | **Done when:** each remaining candidate is one short sentence with its evidence named. | skills/learn/SKILL.md:39 |  |  |
 | D18 | done | **Done when:** every harvested candidate has been written, logged, shared or declined by the user. | skills/learn/SKILL.md:82 | skills/learn/SKILL.md, 5. Offer to share upstream |  |
-| D19 | done | **Done when:** each coverage item the user chose has a check, each check has been seen to alert on the user's device, and the profile records it all. | skills/monitoring/SKILL.md:31 |  |  |
+| D19 | done | **Done when:** each coverage item the user chose has a check, each check has been seen to alert on the user's device, and the profile records it all. | skills/monitoring/SKILL.md:31 | skills/monitoring/SKILL.md, Done when |  |
 | D20 | done | **Done when:** the report has been presented and saved. | skills/quick-review/SKILL.md:57 |  |  |
 | D21 | done | **Done when:** the list of changes is complete. With no changes to review, say so and stop. | skills/review-changes/SKILL.md:14 |  |  |
 | D22 | done | **Done when:** the review has returned, or reported as failed with the reason. | skills/review-changes/SKILL.md:21 |  |  |
@@ -171,13 +171,13 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S87 | safety | Compare the restored files' checksums with the originals. | skills/backups/SKILL.md:37 | skills/backups/SKILL.md, step 6 |  |
 | S88 | safety | Load the database dump into a throwaway container and query it. | skills/backups/SKILL.md:38 | skills/backups/SKILL.md, step 6 |  |
 | S89 | safety | **Record.** Fill in the profile's Backups section (tool, what goes where, schedule, test restore date) and its "backed up?" column, and add a line to `changelog.md`. | skills/backups/SKILL.md:39 | skills/backups/SKILL.md, step 7 |  |
-| S90 | safety | A notification channel the user actually sees. None of the checks below reach the user without one. | skills/monitoring/SKILL.md:11 |  |  |
-| S91 | safety | A disk space alert. | skills/monitoring/SKILL.md:13 |  |  |
-| S92 | safety | Drive health (SMART) on every physical disk. | skills/monitoring/SKILL.md:14 |  |  |
-| S93 | safety | Backup freshness: a heartbeat that alerts when a backup *doesn't* report in. | skills/monitoring/SKILL.md:15 |  |  |
-| S94 | safety | A monitor running on the server can't report the server being down. Offer an outside check: a second device, an external uptime ping, or a heartbeat that alerts when it stops arriving. | skills/monitoring/SKILL.md:26 |  |  |
-| S95 | safety | **Test every alert path.** Send a test notification, stop a container and watch its alert arrive, fire SMART's test alert (smartd `-M test`), and withhold a heartbeat. | skills/monitoring/SKILL.md:28 |  |  |
-| S96 | safety | **Record** in the profile's Monitoring section what is checked, by which tool, and where alerts go. Add a line to `changelog.md`. | skills/monitoring/SKILL.md:29 |  |  |
+| S90 | safety | A notification channel the user actually sees. None of the checks below reach the user without one. | skills/monitoring/SKILL.md:11 | skills/monitoring/SKILL.md, step 1.1 |  |
+| S91 | safety | A disk space alert. | skills/monitoring/SKILL.md:13 | skills/monitoring/SKILL.md, step 1.3 |  |
+| S92 | safety | Drive health (SMART) on every physical disk. | skills/monitoring/SKILL.md:14 | skills/monitoring/SKILL.md, step 1.4 |  |
+| S93 | safety | Backup freshness: a heartbeat that alerts when a backup *doesn't* report in. | skills/monitoring/SKILL.md:15 | skills/monitoring/SKILL.md, step 1.5 |  |
+| S94 | safety | A monitor running on the server can't report the server being down. Offer an outside check: a second device, an external uptime ping, or a heartbeat that alerts when it stops arriving. | skills/monitoring/SKILL.md:26 | skills/monitoring/SKILL.md, step 2 |  |
+| S95 | safety | **Test every alert path.** Send a test notification, stop a container and watch its alert arrive, fire SMART's test alert (smartd `-M test`), and withhold a heartbeat. | skills/monitoring/SKILL.md:28 | skills/monitoring/SKILL.md, step 4 |  |
+| S96 | safety | **Record** in the profile's Monitoring section what is checked, by which tool, and where alerts go. Add a line to `changelog.md`. | skills/monitoring/SKILL.md:29 | skills/monitoring/SKILL.md, step 5 |  |
 | S97 | safety | Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context. Check the recent `changelog.md` entries first, because most breakage follows a change. | skills/diagnose/SKILL.md:8 | skills/diagnose/SKILL.md, opening line and "Reproduce the symptom first" |  |
 | S98 | safety | **Form a hypothesis.** It must explain *all* the evidence. Confirm it with a read-only check before changing anything. | skills/diagnose/SKILL.md:19 | skills/diagnose/SKILL.md, "The cause must explain all the evidence" |  |
 | S99 | safety | **Fix the cause.** Make the smallest change that addresses the cause rather than the symptom, following the fixed rules. Restarting a crash-looping container is not a fix. | skills/diagnose/SKILL.md:20 | skills/diagnose/SKILL.md, "Fix the cause, not the symptom" |  |
@@ -339,7 +339,7 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S255 | safety | **Layout:** use the profile's Layout section, which may be adopted from the existing server or chosen at setup. | skills/add-service/SKILL.md:17 | skills/add-service/SKILL.md, Deploy step 4 |  |
 | S256 | safety | **Source of truth:** the `docker-compose.yml` and `example.env` attached to the latest GitHub release (`https://github.com/immich-app/immich/releases/latest/download/<file>`). Use them as-is apart from the `.env` values. | skills/add-service/references/apps/immich.md:5 | skills/add-service/references/apps/immich.md, Deploy |  |
 | S257 | safety | `IMMICH_VERSION` is pinned, not `release`, and is no more than a few releases behind. | skills/add-service/references/apps/immich.md:13 | skills/add-service/references/apps/immich.md, Review checks |  |
-| S258 | safety | An up check for every row in the Services table. | skills/monitoring/SKILL.md:12 |  |  |
+| S258 | safety | An up check for every row in the Services table. | skills/monitoring/SKILL.md:12 | skills/monitoring/SKILL.md, step 1.2 |  |
 | S259 | safety | **Their data:** irreplaceable (photos, documents) or replaceable (media they could download again). | skills/setup/references/storage.md:7 |  |  |
 | S260 | safety | **Passed:** mark the item `done` in the review file and go on to the next one. | skills/fix/SKILL.md:74 |  |  |
 | S261 | safety | Templates for what the user sees while `fix` runs. They report the batch; they never repeat plan details. Fill them from the review file's statuses, not from memory. | skills/fix/references/reporting.md:3 |  |  |
