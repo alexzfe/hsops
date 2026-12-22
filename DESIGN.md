@@ -149,3 +149,43 @@ Diagnosis stalls on root-only checks, and typing a password into a prompt puts i
 - No separate account: the user wanted plain sudo on their own login.
 - No permanent grant: sudo ends a timed one on its own, even across reboots. Where sudo can't do deadlines (sudo-rs), the grant isn't offered.
 - The offer comes early, from the root check every skill runs while loading context, as a message of its own, not from a skill. Testing showed that an agent left to hit a sudo wall plans around root and offers only at the end of its report, if at all. Turning the offer off lives in `user.md`, never in the offer itself.
+
+## Skills hold only what the model can't know
+
+**Decision:** frontier models already know how to run a homeserver, so hsops holds the user's rules, how things are done on this server and lessons learned the hard way. Skills state the goal, the hsops rules and "Done when", and the model chooses the ordinary steps.
+
+**The keep test:** a line stays only if at least one holds.
+
+1. It is a user or suite decision: a fixed rule, change level, approval, file location, or an output shape another skill reads.
+2. It is a gotcha a strong model would get wrong without it.
+3. This file, the git history or a past test run shows that agents fail without it.
+4. It makes two runs comparable: review dimensions, severities, snapshot sections.
+
+Everything else is deleted, not moved. A safety step stays even when a length target is missed.
+
+**Loading:** every task reads the conventions, `user.md` and the profile down to `## Hardware`, which includes `## Know first`. The rest waits for a trigger:
+
+- lessons and patterns: before proposing or making a change, before judging the server, and when something fails or surprises
+- the rest of the profile: when the task needs a section
+- the end of the changelog: when something broke, and before proposing or making a change
+- `shared/working-with-user.md`: before asking, offering options, asking for approval, starting a background agent or reporting on staged work
+
+General lessons live in `references/lessons.md` files and app files, so they no longer pile up in `SKILL.md`.
+
+**Know first lines are never demoted.** `evolve` may copy from one, but leaves it in place unless it is proven wrong or another line that also loads up front covers it. A line that loads only on a trigger can't stop a wrong read-only answer.
+
+**Test results:** four made-up cases, 3 runs each per suite, on Opus 5.6, with file reading only: a question a Know first line answers, a broken service whose obvious fix a server lesson forbids, planning a new app where a lesson moves the stack folder, and planning backups on a read-only server where a lesson rules out one target. The old and new suite both got all 12 right, and every new-suite run read the lessons before its first proposal. Words of files read per run:
+
+| Case | New | Old |
+|---|---|---|
+| Know first question | 1,544 (one run 2,223) | 2,353 |
+| Broken service | 2,628 | 3,028 |
+| New app | 2,783 (one run 3,533) | 2,652 |
+| Backups | 3,666 | 4,076 |
+
+The saving per task is modest, and the new-app case shows none. All 12 new runs opened the whole profile, which led to the `sed` line in the conventions; in 6 reruns the answers stayed right. This is one model and small made-up data folders, and the old suite got these cases right too, so the test shows no loss rather than a gain in answers.
+
+**The cost:**
+
+- Weaker models and Codex users get less hand-holding.
+- Nothing reminds the user to run `learn` or `evolve` any more, so a surprise is lost unless they run `learn`.

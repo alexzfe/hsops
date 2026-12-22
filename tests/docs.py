@@ -10,7 +10,9 @@ FOLDERS = ("skills", "shared", "agents")
 PREFIXES = ("../", "references/", "shared/", "skills/", "agents/", "tests/", "hooks/")
 MANIFESTS = (".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
              ".codex-plugin/plugin.json", ".agents/plugins/marketplace.json")
-SKILL_LIMIT = 100
+SKILL_LIMIT = 60
+LONG_SKILL_LIMIT = 100
+LONG_SKILLS = ("review", "fix", "setup", "learn", "evolve")
 FILE_LIMIT = 150
 
 
@@ -53,6 +55,13 @@ def description_problem(path, text):
     return None
 
 
+def line_limit(path):
+    if os.path.basename(path) != "SKILL.md":
+        return FILE_LIMIT
+    skill = os.path.basename(os.path.dirname(path))
+    return LONG_SKILL_LIMIT if skill in LONG_SKILLS else SKILL_LIMIT
+
+
 def versions(node):
     if isinstance(node, dict):
         for key, value in node.items():
@@ -79,7 +88,7 @@ def problems():
         name, text = os.path.relpath(path, ROOT), read(path)
         out += [f"{name}: no such path {token}" for token in missing_paths(path, text)]
         is_skill = os.path.basename(path) == "SKILL.md"
-        limit, lines = SKILL_LIMIT if is_skill else FILE_LIMIT, len(text.splitlines())
+        limit, lines = line_limit(path), len(text.splitlines())
         if lines > limit:
             out.append(f"{name}: {lines} lines, limit {limit}")
         problem = description_problem(path, text) if is_skill else None

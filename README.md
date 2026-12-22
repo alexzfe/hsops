@@ -10,7 +10,7 @@ hsops is a suite of skills and hooks for Claude Code and Codex that helps you se
 |---|---|
 | "Be careful" is an instruction it can forget | A hook stops disruptive commands until Claude has shown your go-ahead, and commands that destroy data prompt you directly (in Claude Code) |
 | A backup looks done once it has run | A backup is finished only after a test restore succeeds and a missed run has raised an alert |
-| Each session starts by rediscovering your server | Each session starts by reading your server's profile, lessons and changelog |
+| Each session starts by rediscovering your server | Each session starts from a short summary of your server, and opens its lessons before proposing a change |
 | A guess can get saved as a fact | A hook sends notes back until Claude names the evidence for them |
 | You get whatever stack it suggests | It asks about your needs, lays out the options with their tradeoffs and recommends one, and your choice is final |
 
@@ -28,7 +28,7 @@ codex plugin marketplace add alexzfe/hsops
 codex plugin add hsops@hsops
 ```
 
-**Developing hsops:** run it from your clone with `claude --plugin-dir /path/to/hsops`, or `codex plugin marketplace add /path/to/hsops`. In a clone, `/hsops:learn` writes general lessons straight into the suite, and `/hsops:evolve` writes patterns, skill edits and new skills once they have a history.
+**Developing hsops:** run it from your clone with `claude --plugin-dir /path/to/hsops`, or `codex plugin marketplace add /path/to/hsops`. In a clone, `/hsops:learn` writes general lessons into the suite's lesson files, and `/hsops:evolve` writes patterns, skill edits and new skills once they have a history.
 
 ## Getting started
 
@@ -118,7 +118,7 @@ I drew inspiration from Louis Rossmann and his longform guides to self-hosting: 
 
 ## Contributing
 
-When `/hsops:learn` finds a lesson that would help everyone, it offers to draft an issue or PR here. Run `python3 tests/run.py` before a release, and add a line to `tests/guard-cases.txt` for every false alarm or miss reported. Keep each SKILL.md under about 100 lines and each reference file under about 150; anything bigger should be split into its own file. Ideas planned for later are in [ROADMAP.md](ROADMAP.md). The reasons behind the structure are in [DESIGN.md](DESIGN.md).
+When `/hsops:learn` finds a lesson that would help everyone, it offers to draft an issue or PR here. Run `python3 tests/run.py` before a release, and add a line to `tests/guard-cases.txt` for every false alarm or miss reported. Keep each SKILL.md to at most 60 lines (`review`, `fix`, `setup`, `learn` and `evolve`: 100) and each reference file to at most 150; anything bigger should be split into its own file. A line stays only if a model couldn't know it (the keep test in [CONTRIBUTING.md](CONTRIBUTING.md)). Ideas planned for later are in [ROADMAP.md](ROADMAP.md). The reasons behind the structure are in [DESIGN.md](DESIGN.md).
 
 For setup, the pull request workflow and issue guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md). In a clone, `./setup.sh` runs the tests and prints how to load the plugin. [CLAUDE.md](CLAUDE.md) has the commands and architecture for contributors. To report a security problem, see [SECURITY.md](SECURITY.md).
 
