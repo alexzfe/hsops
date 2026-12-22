@@ -317,6 +317,58 @@ What the suite protected before it was cut. Every task that touches a line fills
 | S233 | safety | **Safety edit:** goes where it prevents the problem: a check in a review dimension, a step in the skill that ran into it, a `tests/guard-cases.txt` line, or rarely a proposed fixed rule. Never a new skill. `Severe` never makes a pattern or a skill eligible. | skills/evolve/SKILL.md:33 |  |  |
 | S234 | safety | Summarise, opening with the final progress board: what changed, any deviations, what the review found, and what's left. List anything that can't be confirmed yet, such as a scheduled job that hasn't run, with the command that confirms it and when it can run. | skills/fix/SKILL.md:85 |  |  |
 | S235 | safety | Setup records **facts**, each with its evidence (see the evidence rule in the conventions). When something looks wrong, record what was observed, such as "/data has no `nofail` in fstab". Don't call it a problem and don't suggest a fix: judging it is the job of `review`. | skills/setup/SKILL.md:12 |  |  |
+| S236 | safety | **Recent changes:** each changelog line since the last review is still in place, and the service it touched is healthy. | skills/quick-review/SKILL.md:18 |  |  |
+| S237 | safety | **Done items:** each item marked `done` in the last review still passes its evidence command. | skills/quick-review/SKILL.md:19 |  |  |
+| S238 | safety | pool health | skills/quick-review/SKILL.md:22 |  |  |
+| S239 | safety | every data mount in the profile is mounted. | skills/quick-review/SKILL.md:24 |  |  |
+| S240 | safety | node key expiry is disabled for the server (otherwise it drops off the tailnet) | skills/review/references/dimensions/networking.md:12 |  |  |
+| S241 | safety | one disk holding everything | skills/review/references/dimensions/reliability.md:13 |  |  |
+| S242 | safety | **Power:** whether a UPS is present, and whether a graceful shutdown on low battery is configured (NUT). On a laptop, the battery acts as the UPS. | skills/review/references/dimensions/reliability.md:16 |  |  |
+| S243 | safety | a container down | skills/review/references/dimensions/observability.md:7 |  |  |
+| S244 | safety | a disk above 85% | skills/review/references/dimensions/observability.md:9 |  |  |
+| S245 | safety | a certificate about to expire | skills/review/references/dimensions/observability.md:13 |  |  |
+| S246 | safety | the Tailscale node key expiring. | skills/review/references/dimensions/observability.md:14 |  |  |
+| S247 | safety | Once discovery is done, present 2–3 options that fit, with their tradeoffs, and recommend the one that fits what the user said, explaining why. The user's choice is final: build around the tool or layout they pick. On an existing server, **adopt** its layout and naming. Offer the suite's layout only on a blank server. | shared/conventions.md:63 |  |  |
+| S248 | safety | An item is ✅ done, and marked `done` in the review file, only once every fix in its Fix column has passed. | skills/fix/references/reporting.md:29 |  |  |
+| S249 | safety | tools: Read, Grep, Glob, Bash | agents/reviewer.md:4 |  |  |
+| S250 | safety | For Tailscale, run `tailscale up`; opening the login URL is the user's step. | skills/setup/SKILL.md:69 |  |  |
+| S251 | safety | **Stay in your dimension.** Cover everything your dimension file lists. When you notice something serious in another dimension, mention it in one line under "Outside my dimension". | agents/reviewer.md:16 |  |  |
+| S252 | safety | **Repeat mentions don't count again.** N19 in the review, the fix plan and the summary is 1 occurrence. | shared/learning-formats.md:20 |  |  |
+| S253 | safety | **Key.** An occurrence is keyed by its date and its event (the review item, or the command and its output). A key already recorded is not added again, so a second learn run in the same session adds nothing. | shared/learning-formats.md:21 |  |  |
+| S254 | safety | **`Cost:`** the time an occurrence took, as measured in the session: `Cost: 9 min (plan agent rediscovered it)`, `Cost: 2 retries`. Pattern, skill and skill-edit candidates record Cost; a safety edit records Severe, plus Cost only when the occurrence took measurable time. | shared/learning-formats.md:29 |  |  |
+| S255 | safety | **Layout:** use the profile's Layout section, which may be adopted from the existing server or chosen at setup. | skills/add-service/SKILL.md:17 |  |  |
+| S256 | safety | **Source of truth:** the `docker-compose.yml` and `example.env` attached to the latest GitHub release (`https://github.com/immich-app/immich/releases/latest/download/<file>`). Use them as-is apart from the `.env` values. | skills/add-service/references/apps/immich.md:5 |  |  |
+| S257 | safety | `IMMICH_VERSION` is pinned, not `release`, and is no more than a few releases behind. | skills/add-service/references/apps/immich.md:13 |  |  |
+| S258 | safety | An up check for every row in the Services table. | skills/monitoring/SKILL.md:12 |  |  |
+| S259 | safety | **Their data:** irreplaceable (photos, documents) or replaceable (media they could download again). | skills/setup/references/storage.md:7 |  |  |
+| S260 | safety | **Passed:** mark the item `done` in the review file and go on to the next one. | skills/fix/SKILL.md:74 |  |  |
+| S261 | safety | Templates for what the user sees while `fix` runs. They report the batch; they never repeat plan details. Fill them from the review file's statuses, not from memory. | skills/fix/references/reporting.md:3 |  |  |
+| S262 | safety | Answer each check from the snapshot, plus any command named here. A check that needs more goes under "Not checked"; don't dig further. | skills/quick-review/SKILL.md:16 |  |  |
+| S263 | safety | any filesystem above 85% of its space or inodes | skills/quick-review/SKILL.md:23 |  |  |
+| S264 | safety | `systemctl --failed` | skills/quick-review/SKILL.md:27 |  |  |
+| S265 | safety | containers stopped, restarting, unhealthy or OOM-killed | skills/quick-review/SKILL.md:28 |  |  |
+| S266 | safety | this boot's journal errors. | skills/quick-review/SKILL.md:29 |  |  |
+| S267 | safety | pending security updates | skills/quick-review/SKILL.md:34 |  |  |
+| S268 | safety | **Profile drift:** services, ports, disks and mounts that differ from the profile. | skills/quick-review/SKILL.md:37 |  |  |
+| S269 | safety | `lsblk -o NAME,SIZE,TYPE,ROTA,FSTYPE,MOUNTPOINTS,MODEL,SERIAL; df -h; df -i; findmnt --fstab` | skills/review/references/snapshot.md:12 |  |  |
+| S270 | safety | Pool health where the layout uses one: `zpool status`, `btrfs device stats`, `snapraid status`, `cat /proc/mdstat` | skills/review/references/snapshot.md:15 |  |  |
+| S271 | safety | `ss -tlnpu` | skills/review/references/snapshot.md:26 |  |  |
+| S272 | safety | the effective sshd settings: `sudo -n sshd -T \| grep -Ei 'passwordauth\|permitroot\|port\|pubkey'` | skills/review/references/snapshot.md:27 |  |  |
+| S273 | safety | the firewall state: `ufw status verbose`, `firewall-cmd --list-all` or `nft list ruleset` | skills/review/references/snapshot.md:28 |  |  |
+| S274 | safety | pending updates (`apt list --upgradable`, `dnf check-update` or `checkupdates`), and whether automatic security updates are on | skills/review/references/snapshot.md:33 |  |  |
+| S275 | safety | remote access with no backup path. | skills/review/references/dimensions/reliability.md:14 |  |  |
+| S276 | safety | **Address stability:** the server's LAN IP is static or reserved through DHCP. If unclear, ask. | skills/review/references/dimensions/networking.md:5 |  |  |
+| S277 | safety | **Reverse proxy, if any:** certificates are valid and renew automatically, and every route points at a running service. | skills/review/references/dimensions/networking.md:10 |  |  |
+| S278 | safety | the profile's Monitoring section matches what is actually running | skills/review/references/dimensions/observability.md:19 |  |  |
+| S279 | safety | **Profile drift:** compare the profile with reality, covering services, ports, disks and mounts. List every difference. | skills/review/references/dimensions/maintainability.md:8 |  |  |
+| S280 | safety | Learn captures what this one session taught. It never clusters lessons into patterns, moves lessons between files, writes new skills or prunes; those are `/hsops:evolve`'s. | skills/learn/SKILL.md:10 |  |  |
+| S281 | safety | Record cost and risk as the learning formats say: pattern, skill and skill-edit candidates record `Cost:`, measured in the session, never estimated; a safety edit records `Severe:`, set only when data or access was at risk, plus `Cost:` when time was measured. A severe candidate becomes a ledger safety edit, never a new-skill candidate. | skills/learn/SKILL.md:28 |  |  |
+| S282 | safety | Present the edits as a brief in the message itself (see "Asking for approval" in the conventions), grouped by destination: | skills/learn/SKILL.md:64 |  |  |
+| S283 | safety | How this user likes things done, as stated or confirmed by them \| `~/.config/hsops/user.md` | skills/learn/references/routing.md:23 |  |  |
+| S284 | safety | A ledger entry that already exists gets the new occurrence added to its `Seen:` line, keyed as in `## Occurrences`, rather than a second entry. | skills/learn/references/routing.md:28 |  |  |
+| S285 | safety | **Pattern, skill edit or skill:** eligible at 2 or more occurrences (formats); below that it stays in the ledger. A skill edit comes only from a ready `Skill edit:` ledger entry or a cluster, never from one session. A placed pattern that isn't eligible yet goes to the ledger as a `Pattern:` entry; that is where its reason is kept. | skills/evolve/SKILL.md:34 |  |  |
+| S286 | safety | Present a brief in the message (see "Asking for approval" in the conventions), grouped as **Promotions**, **Patterns**, **Skill edits** (safety edits first), **New skills** and **Prunes**. Each item gets one line on why, with its cost or severe event and its count and sessions, then its diff. A re-proposed declined entry shows its earlier reason next to the new evidence. End with a short question asking which to write. | skills/evolve/SKILL.md:60 |  |  |
+| S287 | safety | declined: `Declined YYYY-MM-DD: "<reason>"`; the entry stays and keeps counting. | skills/evolve/SKILL.md:69 |  |  |
 | L1 | lesson | **Disk or inodes full:** databases corrupt and containers fail to start. Container logs (`/var/lib/docker/containers/*/*-json.log`), old images and the journal are the usual space hogs. | skills/diagnose/SKILL.md:29 |  |  |
 | L2 | lesson | **Out of memory:** `docker inspect` shows `OOMKilled: true`, or the kernel log has `oom` lines. Machine-learning containers and CPU transcodes are the usual culprits. | skills/diagnose/SKILL.md:30 |  |  |
 | L3 | lesson | **Permissions:** PUID/PGID or volume ownership no longer matches, often after data was moved or a new image changed the user it runs as. | skills/diagnose/SKILL.md:31 |  |  |
