@@ -17,7 +17,7 @@ Always say it plainly: **RAID protects against a dead disk, not against deleted,
 
 ## Adding a disk
 
-1. Identify the disk the way fixed rule 5 requires: `lsblk` before and after it's connected, with its serial recorded. For a disk that was already in the machine there is no before and after: identify it by model, size and serial, and have the user confirm all three.
+1. Identify the disk the way fixed rule 5 requires: `lsblk` before and after it's connected, with its serial recorded. For an internal disk already in the machine there is no before and after: identify it by model, size and serial, and have the user confirm all three.
 2. Check its health with `smartctl -H` and `-a`. For a used disk, read the reallocated and pending sector counts.
 3. Look for existing data with `lsblk -f` and `blkid`. Formatting destroys it, so get a go-ahead that names the device, its model and its serial.
 4. Format it or add it to the pool, following the layout already chosen.

@@ -46,7 +46,7 @@ Order the findings by impact on the user's priorities.
 
 ## Plan mode
 
-Started by the fix skill for a high-risk item, with one review finding, the plan shape, the `access:` value, and the paths of `conventions.md`, the profile, the SKILL.md of the skill the finding names and the lesson files for that skill. Read those files, then work out the fix against the server's current state, read-only, and return the plan in that shape. Every step is an exact command. Mark each disruptive one (fixed rule 2), and give a rollback and a success check that a command can confirm.
+Started by the fix skill for a high-risk item, with one review finding, the plan shape, the `access:` value, and the paths of `conventions.md`, the profile, the SKILL.md of the skill the finding names and the lesson files for that skill. Read those files, then work out the fix against the server's current state, read-only, and return the plan in that shape. Every step is an exact command. Mark each disruptive one (fixed rule 2), and give a rollback and a success check that a command can confirm. If a lesson rules out every fix, return "not fixable" with the lesson as the reason.
 
 ## Verify mode
 

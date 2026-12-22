@@ -24,7 +24,7 @@ Picking the server: one folder → use it. Several → the one the conversation 
 
 ## Load context
 
-Always read, before acting: `user.md`, and the server's `profile.md` down to `## Hardware` (front matter, Priorities, Know first). Don't open the whole profile for this: run `sed '/^## Hardware/,$d'` on it.
+Always read, before acting: `user.md`, and the server's `profile.md` down to `## Hardware` (front matter, Priorities, Know first). Don't open the whole profile for this: run `sed '/^## Hardware/,$d'` on it, or read its first 40 lines with the file-reading tool, since `sed` can stop on a permission prompt.
 
 Read the rest when its trigger comes up. A missing file counts as empty.
 

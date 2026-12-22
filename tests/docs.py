@@ -23,7 +23,8 @@ def documents():
     for folder in FOLDERS:
         for base, _, names in sorted(os.walk(os.path.join(ROOT, folder))):
             for name in sorted(names):
-                yield os.path.join(base, name)
+                if name.endswith(".md"):
+                    yield os.path.join(base, name)
 
 
 def missing_paths(path, text):
@@ -81,6 +82,7 @@ def problems():
         limit, lines = SKILL_LIMIT if is_skill else FILE_LIMIT, len(text.splitlines())
         if lines > limit:
             out.append(f"{name}: {lines} lines, limit {limit}")
-        if is_skill and description_problem(path, text):
-            out.append(f"{name}: {description_problem(path, text)}")
+        problem = description_problem(path, text) if is_skill else None
+        if problem:
+            out.append(f"{name}: {problem}")
     return out + version_problems()

@@ -135,7 +135,7 @@ ECC still coordinates its reviewers for multi-angle reviews (`orch-review`). Its
 
 ## Discovery in rounds, with a recommended answer to each question
 
-**Decision:** the conventions' Discovery section asks in rounds. Each round holds every question that doesn't depend on another open one, each with a recommended answer and its reason. Facts come from the profile and read-only commands, never from the user. Question lists in skills are ground to cover, not a script.
+**Decision:** the Discovery section in `shared/working-with-user.md` asks in rounds. Each round holds every question that doesn't depend on another open one, each with a recommended answer and its reason. Facts come from the profile and read-only commands, never from the user. Question lists in skills are ground to cover, not a script.
 
 **Why:** the skills used to list five or more things to "ask about" with no pacing, which tends to become one long questionnaire, including questions a command answers (`storage.md` asked about RAM after phase 1 had recorded it). The rounds come from the grilling skill. The recommendations come from superpowers' brainstorming: a default the user never heard is one they couldn't reject.
 

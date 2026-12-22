@@ -57,7 +57,7 @@ How lessons are written:
 
 General lessons and suite files contain no hostnames, IPs, usernames or secrets.
 
-Size limits: a SKILL.md stays under about 100 lines and a reference file under about 150. When an edit would push a file past its limit, propose splitting a branch into its own reference file.
+Size limits: a SKILL.md stays under about 60 lines (`review`, `fix`, `setup`, `learn` and `evolve`: about 100) and a reference file under about 150. When an edit would push a file past its limit, propose splitting a branch into its own reference file.
 
 ## 4. Approve and write
 

@@ -12,7 +12,7 @@ Read `../../shared/conventions.md` (relative to this skill's directory) first an
 1. **Choose the app** if the user named a need; suggest media automation (Sonarr, Radarr) only when asked. If `references/apps/<app>.md` exists, read its Deploy section.
 2. **Check the profile's Services table** (read it: it sits below `## Hardware`) for an app that already does the job and for port clashes.
 3. **Start from the upstream compose file** in the app's docs or release, never from memory. On ARM, confirm each image has an arm64 build.
-4. **Adapt it to this server:** the profile's Layout; secrets generated, never the example file's defaults, in `.env` with mode 600; `restart: unless-stopped`; a pinned version tag when the app's file asks for it; PUID/PGID or `user:` matching the data's owner; a free host port; GPU acceleration from the profile where the app can use it, with the render group's numeric GID.
+4. **Adapt it to this server:** the profile's Layout; secrets generated, never the example file's defaults, in `.env` with mode 600; `restart: unless-stopped`; a pinned version tag when the app's file asks for it; PUID/PGID or `user:` matching the data's owner; a free host port; GPU acceleration from the profile where the app can use it (for `/dev/dri`, add the render group's numeric GID).
 5. **Get approval.** Show the compose file, the `.env` with secrets masked and the target paths; write and start only after the user's go-ahead.
 6. **Verify all four:**
    - `docker compose ps` shows the containers running, or healthy if they have a health check.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# hsops — contributor setup. Checks python3, runs the hook tests, and shows how to load
+# hsops — contributor setup. Checks python3, runs the hook tests and document checks, and shows how to load
 # the plugin from this clone. It installs nothing and needs no sudo.
 # Usage: ./setup.sh
 
@@ -13,8 +13,8 @@ echo "=== hsops Setup ==="
 command -v python3 >/dev/null 2>&1 || { echo "Error: python3 (3.7 or newer) is required. Install it with your OS package manager, then rerun ./setup.sh." >&2; exit 1; }
 echo "Found $(python3 --version)"
 
-# Hook tests (stdlib only; they use a temporary data folder, not ~/.config/hsops)
-echo "Running hook tests..."
+# Hook tests and document checks (stdlib only; they use a temporary data folder, not ~/.config/hsops)
+echo "Running hook tests and document checks..."
 python3 -B tests/run.py
 
 echo ""
