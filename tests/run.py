@@ -7,6 +7,8 @@ import subprocess
 import sys
 import tempfile
 
+import docs
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOKS = os.path.join(ROOT, "hooks")
 
@@ -140,6 +142,7 @@ def main():
         test_guard(tmp)
         test_evidence(tmp)
     test_guard_local()
+    expect("docs", docs.problems(), [])
     print("all hook tests passed" if not failures else f"{failures} failed")
     sys.exit(1 if failures else 0)
 
