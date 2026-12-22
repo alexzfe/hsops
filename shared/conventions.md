@@ -24,12 +24,12 @@ Picking the server: one folder → use it. Several → the one the conversation 
 
 ## Load context
 
-Always read, before acting: `user.md`, and the server's `profile.md` down to `## Hardware` (front matter, Priorities, Know first).
+Always read, before acting: `user.md`, and the server's `profile.md` down to `## Hardware` (front matter, Priorities, Know first). Don't open the whole profile for this: run `sed '/^## Hardware/,$d'` on it.
 
 Read the rest when its trigger comes up. A missing file counts as empty.
 
 - **Lessons:** before you propose or make a change to the server, before you judge it in a review, and as soon as something fails or surprises you. Read the server's `lessons.md`, `general/<skill>.md`, the suite's `skills/<skill>/references/lessons.md`, and any pattern whose name matches the task, in the suite's `skills/<skill>/references/patterns/` or the data folder's `general/patterns/<skill>/`. Work done under another skill loads that skill's lessons too.
-- **The rest of `profile.md`:** when the task needs that section.
+- **The rest of `profile.md`:** when the task needs a section, find it by its heading and read that section only. Read the whole file only when a skill asks for the full profile.
 - **The last ~20 lines of `changelog.md`:** when something broke, and before you propose or make a change.
 - **`shared/working-with-user.md`:** before you ask questions, offer options, ask for approval, start a background agent, or report on work with several stages.
 
