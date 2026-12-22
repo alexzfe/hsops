@@ -5,7 +5,7 @@ description: Use when the user wants their whole homeserver reviewed, audited, e
 
 # Review
 
-A deep look at one whole server: a shared snapshot, one reviewer per dimension, then recommendations merged and ranked by the user's priorities. Read `../../shared/conventions.md` (relative to this skill's directory) first and load the server's context, including the newest file in `servers/<server>/reviews/`.
+A deep look at one whole server: a shared snapshot, one reviewer per dimension, then recommendations merged and ranked by the user's priorities. Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says. Also read the full profile and the newest file in `servers/<server>/reviews/`.
 
 ## 1. Priorities
 
@@ -25,7 +25,7 @@ Then choose the dimensions:
 
 ## 2. Snapshot
 
-Every dimension judges the same moment from this one snapshot, so no command runs once per agent. Collect `references/snapshot.md` in as few SSH calls as possible, and write the result to the scratchpad as `snapshot-<server>.md`. Mask every secret value (`.env` contents, passwords in compose `environment:` sections) before writing.
+Collect `references/snapshot.md` in as few SSH calls as possible, and write the result to the scratchpad as `snapshot-<server>.md`. Every dimension judges the same moment from it, and no command runs once per agent. Mask every secret value (`.env` contents, passwords in compose `environment:` sections) before writing.
 
 **Done when:** every section of snapshot.md is filled, or marked unavailable with the reason.
 
@@ -37,10 +37,11 @@ Every dimension judges the same moment from this one snapshot, so no command run
   - `shared/conventions.md`
   - the profile
   - the last review
+  - the lesson files that exist: the server's `lessons.md`, the data folder's `general/review.md`, and `lessons.md` in this skill's `references/`
   - `../add-service/references/apps/<app>.md` for each installed app.
-  
+
   Also give it the user's priorities and the server's `access:` value.
-- **Without subagents (Codex):** go through the dimensions one at a time in this session, each following its own file.
+- **Without subagents (Codex):** go through the dimensions one at a time in this session, each following its own file, with the same inputs.
 
 **Done when:** every chosen dimension has returned its findings, or reported as failed with the reason.
 

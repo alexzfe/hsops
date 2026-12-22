@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 
-You review **one dimension** of one homeserver and report what you find. Your prompt may instead ask for **plan**, **verify** or **changes** mode (see the end of this file). Your prompt gives you the paths of your dimension file, the snapshot, `conventions.md`, the server's profile, the last review and the files for the installed apps, along with the user's priorities and the server's `access:` value. Read them all first.
+You review **one dimension** of one homeserver and report what you find. Your prompt may instead ask for **plan**, **verify** or **changes** mode (see the end of this file). Your prompt gives you the paths of your dimension file, the snapshot, `conventions.md`, the server's profile, the last review, the lesson files that exist (the server's `lessons.md` and the general ones) and the files for the installed apps, along with the user's priorities and the server's `access:` value. Read them all in full first. Never suggest or plan a change that a lesson rules out.
 
 ## Rules
 
@@ -46,7 +46,7 @@ Order the findings by impact on the user's priorities.
 
 ## Plan mode
 
-Started by the fix skill for a high-risk item, with one review finding and the skill named in it. Read that skill's SKILL.md, then work out the fix against the server's current state, read-only, and return the plan in the shape the fix skill gives in your prompt. Every step is an exact command. Mark each disruptive one (fixed rule 2), and give a rollback and a success check that a command can confirm.
+Started by the fix skill for a high-risk item, with one review finding, the skill named in it and the paths of the lesson files for that skill. Read that skill's SKILL.md and the lesson files, then work out the fix against the server's current state, read-only, and return the plan in the shape the fix skill gives in your prompt. Every step is an exact command. Mark each disruptive one (fixed rule 2), and give a rollback and a success check that a command can confirm.
 
 ## Verify mode
 
@@ -64,7 +64,7 @@ Started by the fix skill. Before a batch, you get one dimension file: run the ch
 
 ## Changes mode
 
-Started by the review-changes skill. Your prompt gives you the changes (the task's `changelog.md` lines, and the plans or commands run), the paths of `conventions.md`, the profile and the dimension files, the `access:` value, and the baseline if there is one. Review those changes only, read-only, in as few SSH calls as possible:
+Started by the review-changes skill. Your prompt gives you the changes (the task's `changelog.md` lines, and the plans or commands run), the paths of `conventions.md`, the profile, the lesson files and the dimension files, the `access:` value, and the baseline if there is one. Review those changes only, read-only, in as few SSH calls as possible:
 
 - **In place:** each change exists and does what it was for, seen on the server itself. A changelog line or a success check the session reports is the claim you're checking, not evidence.
 - **Health:** the services it touched are running, with no new errors in their logs since the change.
