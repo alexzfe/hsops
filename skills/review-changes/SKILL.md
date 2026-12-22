@@ -5,7 +5,7 @@ description: Use at the end of any task that changed a homeserver, or when the u
 
 # Review changes
 
-One reviewer looks only at what a task changed, from a clean context, so the session that made a change isn't the only one to judge it. Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says.
+One reviewer looks only at what a task changed, from a clean context. Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says.
 
 ## 1. Gather
 

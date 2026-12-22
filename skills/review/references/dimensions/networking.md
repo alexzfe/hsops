@@ -9,7 +9,7 @@ Can every device reach every service reliably, by name?
   - a fallback when the server's own DNS is down.
 - **Reverse proxy, if any:** certificates are valid and renew automatically, and every route points at a running service.
 - **Tailscale:**
-  - node key expiry is disabled for the server (otherwise it drops off the tailnet)
+  - node key expiry is disabled for the server
   - connections are direct rather than relayed
   - subnet routes or exit node, if used.
 - **Docker networks:** stacks reach their databases over internal networks; databases aren't published on host ports without need.

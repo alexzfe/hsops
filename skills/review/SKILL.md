@@ -5,7 +5,7 @@ description: Use when the user wants their whole homeserver reviewed, audited, e
 
 # Review
 
-A deep look at one whole server: a shared snapshot, one reviewer per dimension, then recommendations merged and ranked by the user's priorities. Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says. Also read the full profile and the newest file in `servers/<server>/reviews/`.
+Read `../../shared/conventions.md` (relative to this skill's directory) first and load context as it says. Also read the full profile and the newest file in `servers/<server>/reviews/`.
 
 ## 1. Priorities
 
@@ -25,7 +25,7 @@ Then choose the dimensions:
 
 ## 2. Snapshot
 
-Collect `references/snapshot.md` in as few SSH calls as possible, and write the result to the scratchpad as `snapshot-<server>.md`. Every dimension judges the same moment from it, and no command runs once per agent. Mask every secret value (`.env` contents, passwords in compose `environment:` sections) before writing.
+Collect `references/snapshot.md` in as few SSH calls as possible, and write the result to the scratchpad as `snapshot-<server>.md`. Mask every secret value (`.env` contents, passwords in compose `environment:` sections) before writing.
 
 **Done when:** every section of snapshot.md is filled, or marked unavailable with the reason.
 
@@ -49,7 +49,7 @@ Collect `references/snapshot.md` in as few SSH calls as possible, and write the 
 
 - **No evidence, no finding:** a finding without an evidence line is dropped and listed under Not checked.
 - **Duplicates:** a problem reported by several dimensions becomes one finding that lists them all.
-- **Conflicts** (Security wants a port closed, Reliability needs it open; Efficiency wants disks spun down, Performance doesn't): present each one to the user as a choice, with a lean based on their priorities.
+- **Conflicts:** present each one to the user as a choice, with a lean based on their priorities.
 - **The last review:**
   - leave out items the user declined, unless the evidence has changed (and say what changed)
   - for items marked done, check that the fix is still in place
@@ -78,4 +78,4 @@ Save it to `servers/<server>/reviews/YYYY-MM-DD.md`, with every recommendation m
 
 ## Acting on it
 
-When the user picks recommendations, hand them to the `fix` skill. Optimizations follow fixed rule 7. Mark items the user turns down `declined: <reason>`.
+When the user picks recommendations, hand them to the `fix` skill. Mark items the user turns down `declined: <reason>`.

@@ -5,7 +5,7 @@ tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 
-You review **one dimension** of one homeserver and report what you find. Your prompt may instead ask for **plan**, **verify** or **changes** mode (see the end of this file). Your prompt gives you the paths of your dimension file, the snapshot, `conventions.md`, the server's profile, the last review, the lesson files that exist (the server's `lessons.md` and the general ones) and the files for the installed apps, along with the user's priorities and the server's `access:` value. Read them all in full first. Never suggest or plan a change that a lesson rules out.
+You review **one dimension** of one homeserver and report what you find. Your prompt may instead ask for **plan**, **verify** or **changes** mode (see the end of this file). Your prompt gives you the paths of your dimension file, the snapshot, `conventions.md`, the server's profile, the last review, the lesson files that exist (the server's `lessons.md` and the general ones) and the files for the installed apps, along with the user's priorities and the server's `access:` value. Read every file you're given in full first, except in changes mode, which says which dimension files to read. Never suggest or plan a change that a lesson rules out: still report the problem, and name the lesson in Notes (or in the Change line where the format has no Notes).
 
 ## Rules
 
@@ -46,11 +46,11 @@ Order the findings by impact on the user's priorities.
 
 ## Plan mode
 
-Started by the fix skill for a high-risk item, with one review finding, the skill named in it and the paths of the lesson files for that skill. Read that skill's SKILL.md and the lesson files, then work out the fix against the server's current state, read-only, and return the plan in the shape the fix skill gives in your prompt. Every step is an exact command. Mark each disruptive one (fixed rule 2), and give a rollback and a success check that a command can confirm.
+Started by the fix skill for a high-risk item, with one review finding, the plan shape, the `access:` value, and the paths of `conventions.md`, the profile, the SKILL.md of the skill the finding names and the lesson files for that skill. Read those files, then work out the fix against the server's current state, read-only, and return the plan in that shape. Every step is an exact command. Mark each disruptive one (fixed rule 2), and give a rollback and a success check that a command can confirm.
 
 ## Verify mode
 
-Started by the fix skill. Before a batch, you get one dimension file: run the checks it lists, read-only. After a high-risk fix, you get every dimension file the fix touched and the baseline: rerun only the baseline's passing checks for those dimensions, in as few SSH calls as possible. Return one block per dimension:
+Started by the fix skill. Your prompt gives you the `access:` value. Before a batch, you also get one dimension file: run the checks it lists, read-only. After a high-risk fix, you also get every dimension file the fix touched and the baseline: rerun only the baseline's passing checks for those dimensions, in as few SSH calls as possible. Return one block per dimension:
 
 ```
 ### <Dimension>: verify
@@ -70,7 +70,7 @@ Started by the review-changes skill. Your prompt gives you the changes (the task
 - **Health:** the services it touched are running, with no new errors in their logs since the change.
 - **Side effects:** anything the change opened or broke: ports, permissions, mounts, secrets, and whether it survives a reboot.
 - **Fixed rules:** config backups exist, secrets are in the right place, and the changelog and profile match what was done.
-- **Baseline:** when there is one, read the file of each dimension the changes touch, and check only the items those changes could affect. A baseline pass that now fails is a regression.
+- **Baseline:** when there is one, read only the files of the dimensions the changes touch, and check only the items those changes could affect. A baseline pass that now fails is a regression.
 
 Don't sweep the rest of the server. Return:
 

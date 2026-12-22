@@ -17,9 +17,13 @@ Look up the change level (conventions). At **read-only**, do steps 1 and 2 only,
 
 ## 2. Plans
 
-Draft one plan per item in this session, without changing anything. A fix is **high-risk** when it touches storage, boot, the network or access, or needs a reboot. With subagents (Claude Code), start one `hsops:reviewer` agent in **plan** mode per high-risk item, in parallel, on the most capable model (`opus`). Only high-risk items get one, because a plan agent costs about as much as a whole review dimension.
+Draft one plan per item in this session, without changing anything. A fix is **high-risk** when it touches storage, boot, the network or access, or needs a reboot.
 
-Before drafting, read the lessons of the skill each finding names: the server's `lessons.md`, the data folder's `general/<skill>.md` and the suite's `skills/<skill>/references/lessons.md`. Give each plan agent the absolute paths of those that exist. Each plan follows the skill named in its finding and has this shape:
+Before drafting, read the lessons of the skill each finding names, where they exist: the server's `lessons.md`, the data folder's `general/<skill>.md` and the suite's `skills/<skill>/references/lessons.md`.
+
+With subagents (Claude Code), start one `hsops:reviewer` agent in **plan** mode per high-risk item, in parallel, on the most capable model (`opus`). Only high-risk items get one, because a plan agent costs about as much as a whole review dimension. Give each one the finding, the plan shape below, the server's `access:` value, and the absolute paths of `shared/conventions.md`, the profile, the named skill's SKILL.md and those lesson files.
+
+Each plan follows the skill named in its finding and has this shape:
 
 ```
 #### Plan: <finding title>   (skill: <skill>)
@@ -48,16 +52,16 @@ Once approved, show the progress board (reporting).
 
 ## 4. Baseline
 
-Record the state before anything changes, so that later checks can tell a regression from something that was already broken. Save it to the scratchpad as `baseline-<server>.md`:
+Record the state before anything changes. Save it to the scratchpad as `baseline-<server>.md`:
 
 - **Health:** running containers and their status, `systemctl --failed`, the data mounts the profile lists, SSH reachable, and `tailscale status` when the profile uses Tailscale.
-- **Dimensions:** start one `hsops:reviewer` agent in **verify** mode per dimension the approved plans touch, all in parallel, and save the checks that pass now. In Codex, run these checks in this session.
+- **Dimensions:** start one `hsops:reviewer` agent in **verify** mode per dimension the approved plans touch, all in parallel, each given its dimension file and the server's `access:` value, and save the checks that pass now. In Codex, run these checks in this session.
 
 **Done when:** the baseline file holds both.
 
 ## 5. Run and check, one fix at a time
 
-Carry out each approved plan yourself, in this session and in order, following its skill and the fixed rules (backups of config files, a changelog line, profile updates). Never hand a fix to a subagent: only you can stop and ask the user when a step surprises you, and the guard hook's prompts stay in the conversation.
+Carry out each approved plan yourself, in this session and in order, following its skill and the fixed rules. Never hand a fix to a subagent.
 
 - **Where you are:** the review file's statuses are the record of the batch. After the conversation is compacted, or whenever you're unsure, re-read them and the baseline file instead of trusting memory.
 - **Deviations:** read-only or easily reversed adjustments (a missing `mkdir`, a different package name) are fine; note them for the result. A new disruptive step, or any change to the rollback, stops the run: report it and re-plan that item.
@@ -67,7 +71,7 @@ After each fix, check it:
 1. the plan's success check passes
 2. the finding's evidence command no longer shows the problem
 3. the health check matches the baseline
-4. high-risk fixes only: one `hsops:reviewer` agent in **verify** mode, given the baseline and the file of every dimension the fix touched, finds no check that passed in the baseline failing now. One agent per fix, not one per dimension. In Codex, run these checks in this session.
+4. high-risk fixes only: one `hsops:reviewer` agent in **verify** mode, given the baseline, the server's `access:` value and the file of every dimension the fix touched, finds no check that passed in the baseline failing now. One agent per fix, not one per dimension. In Codex, run these checks in this session.
 
 The fix **failed** if any check fails, or a step errored or needed a disruptive deviation. New findings unrelated to the fix, and the costs listed under Trade-offs, are not failures: note them for the closing review.
 
