@@ -14,7 +14,7 @@ Read `../../shared/conventions.md` (relative to this skill's directory) first an
    4. Drive health (SMART) on every physical disk.
    5. Backup freshness: a heartbeat that alerts when a backup *doesn't* report in.
    6. Host and container metrics with history.
-2. **Choose tools with the user**, asking how much they want to run and learn, and whether they want dashboards. A monitor running on the server can't report the server being down, so offer an outside check: a second device, an external uptime ping, or a heartbeat that alerts when it stops arriving.
+2. **Choose tools with the user**, asking how much they want to run and learn, and whether they want dashboards, and allowing for how many servers the data folder's `servers/` holds. A monitor running on the server can't report the server being down, so offer an outside check: a second device, an external uptime ping, or a heartbeat that alerts when it stops arriving.
 3. **Deploy** containers with `add-service`; install host daemons such as smartd natively.
 4. **Test every alert path** until it arrives: a test notification, a stopped container, SMART's test alert (smartd `-M test`) and a withheld heartbeat.
 5. **Record** in the profile's Monitoring section what is checked, by which tool, and where alerts go. Add a `changelog.md` line.
