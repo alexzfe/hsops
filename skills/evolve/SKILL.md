@@ -1,6 +1,6 @@
 ---
 name: evolve
-description: Use when the user runs /hsops:evolve, asks to turn lessons into patterns or new skills, or when learn reports entries ready for evolve.
+description: Use when the user runs /hsops:evolve, asks to turn lessons into patterns or new skills.
 ---
 
 # Evolve
@@ -11,11 +11,11 @@ Each learning takes the lowest level that holds it: a lesson, a pattern inside a
 
 ## 1. Gather
 
-Read the whole data folder: every `servers/*/lessons.md` and `servers/*/profile.md`, `general/*.md`, `general/patterns/` and `general/candidates.md`. A missing file or folder counts as empty. Also read each suite skill's `description` and list its `references/`. Build four lists:
+Read the whole data folder: every `servers/*/lessons.md` and `servers/*/profile.md`, `general/*.md`, `general/patterns/` and `general/candidates.md`. A missing file or folder counts as empty. A profile's `## Know first` lines are lessons too: read them along with that server's `lessons.md` for promotions and prunes. Also read each suite skill's `description` and list its `references/`. Build four lists:
 
 - **Ready:** ledger entries that are ready (`## Ready and declined` in the formats), including declined ones with enough new occurrences since the decline. Drop a ready entry whose fix is already in its target file, quoting that line; the brief shows the drop.
 - **Clusters:** 3 or more lessons on one topic within one skill's job. A cluster is a source of pattern candidates; eligibility is still the occurrence count in the formats.
-- **Promotions:** lessons in `lessons.md` that pass the `## Content test` in learn's routing file, general or mixed. The first run works through the whole backlog this way.
+- **Promotions:** lessons in `lessons.md` or `## Know first` that pass the `## Content test` in learn's routing file, general or mixed. The first run works through the whole backlog this way.
 - **Prunes:** duplicates, lessons the profile or the suite now covers, and lessons proven wrong.
 
 **Done when:** every entry in the data folder is in a list or seen to need nothing.
@@ -45,7 +45,7 @@ Safety edits first. Then everything else by cost × occurrences, each shown with
 
 Check Maintainer mode in learn's routing file first: it decides where every draft goes.
 
-- **Promotions:** the general part goes to `general/<skill>.md` (or the suite file, for a maintainer), with its condition attached. A wholly general lesson is removed from `lessons.md` once it's written to general. Mixed lessons split as the content test says; the machine's part stays in `lessons.md`.
+- **Promotions:** the general part goes to `general/<skill>.md` (or, for a maintainer, the suite file Maintainer mode names), with its condition attached. A wholly general lesson is removed from the server file it was in once it's written to general. Mixed lessons split as the content test says; the machine's part stays where it was.
 - **Patterns:** in the shape in the formats. Strip hostnames, IPs, serials, model names tied to one machine, usernames and personal paths; write `<server>` where a name is needed. A general lesson the pattern absorbs is removed only when the pattern holds its whole content and its condition; otherwise keep it. A server lesson keeps its machine fact and gets a one-line pointer to the pattern.
 - **Skill edits and safety edits:** as diffs against their target files: a skill's own files, a review dimension file, `tests/guard-cases.txt`, or `shared/conventions.md` for a proposed fixed rule.
 - **Prunes:** as deletion diffs, each with the line that now covers it (in the profile, a suite file or a pattern) or the evidence that proves it wrong.

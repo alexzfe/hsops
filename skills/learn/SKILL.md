@@ -1,13 +1,13 @@
 ---
 name: learn
-description: Use when the user runs /hsops:learn, asks to remember what a homeserver session taught, wants to record that a lesson came up again, or wants hsops itself improved from a session, or when a homeserver task ended on a surprise worth keeping, such as a cause that wasn't obvious, a step that failed, a fact the profile lacked or a preference the user stated.
+description: Use when the user runs /hsops:learn, asks to remember what a homeserver session taught, wants to record that a lesson came up again, or wants hsops itself improved from a session.
 ---
 
 # Learn
 
 Turns a session's surprises into lasting knowledge, written where the next session will read it. Read `../../shared/conventions.md` and `../../shared/learning-formats.md` (relative to this skill's directory) first.
 
-Learn captures what this one session taught. It never clusters lessons into patterns, moves lessons between files, writes new skills or prunes; those are `/hsops:evolve`'s.
+Learn captures what this one session taught. It never clusters lessons into patterns, moves lessons between files, writes new skills or prunes; those are `/hsops:evolve`'s. The only move it makes is the Know first swap: when that section is full, the line a new one replaces moves to `lessons.md`.
 
 ## 1. Harvest
 
@@ -72,11 +72,5 @@ Write only what the user approves. If the data folder or the suite is a git repo
 ## 5. Offer to share upstream
 
 For each general lesson that would help every hsops user, offer to draft an issue or PR against the hsops repository (`repository` in `.claude-plugin/plugin.json`). The draft contains only the lesson and its reason. Create it with `gh` only after the user approves. Skill edits are never drafted here; evolve drafts them once they are ready.
-
-## 6. Point to evolve
-
-When the ledger has a ready entry (see `## Ready and declined` in the learning formats), a severe one included, or 3 or more lessons share a topic within one skill's job, or a `lessons.md` or `general/` file passes about 40 lines, end with one line naming each, with its counts and cost:
-
-`Ready for /hsops:evolve: 'rotate a leaked secret' (3 occurrences, 1 session, 25 min); a safety edit for secrets in git; 4 monitoring lessons cluster on SMART.`
 
 **Done when:** every harvested candidate has been written, logged, shared or declined by the user.
